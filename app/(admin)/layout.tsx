@@ -13,22 +13,18 @@ export default async function AdminGroupLayout({ children }: { children: React.R
   const session = jar.get(ADMIN_COOKIE_NAME);
   const token = session?.value;
 
-  console.log("[DEBUG] ADMIN LAYOUT");
-  console.log("[DEBUG] pathname (x-invoke-path/x-matched-path/next-url):", hdrs.get("x-invoke-path"), hdrs.get("x-matched-path"), hdrs.get("next-url"));
-  console.log("[DEBUG] cookies count:", all.length, "names:", all.map((c) => c.name).join(","));
-  console.log("[DEBUG] session cookie present:", !!session, "value length:", token?.length ?? 0);
-  console.log("[DEBUG] hasToken:", !!token);
-  console.log("[DEBUG] runtime NEXT_RUNTIME:", process.env.NEXT_RUNTIME);
-  console.log("[DEBUG] NODE_ENV:", process.env.NODE_ENV);
-  console.log("[DEBUG] ADMIN_SECRET_KEY set:", !!process.env.ADMIN_SECRET_KEY, "AUTH_SECRET set:", !!process.env.AUTH_SECRET);
+  // console.error survives next.config removeConsole (which strips console.log)
+  console.error("[ADMINDBG] ADMIN LAYOUT reached | marker=VERSION-CHECK-ALPHA-7Q2");
+  console.error("[ADMINDBG] matched-path:", hdrs.get("x-matched-path"), "| next-url:", hdrs.get("next-url"));
+  console.error("[ADMINDBG] cookie count:", all.length, "| names:", all.map((c) => c.name).join(","));
+  console.error("[ADMINDBG] session present:", !!session, "| token length:", token?.length ?? 0);
+  console.error("[ADMINDBG] NEXT_RUNTIME:", process.env.NEXT_RUNTIME, "| NODE_ENV:", process.env.NODE_ENV);
+  console.error("[ADMINDBG] ADMIN_SECRET_KEY set:", !!process.env.ADMIN_SECRET_KEY, "| AUTH_SECRET set:", !!process.env.AUTH_SECRET);
 
   if (!token) {
-    console.log("[DEBUG] REDIRECTING TO LOGIN — reason: no session cookie");
+    console.error("[ADMINDBG] REDIRECTING TO /admin-login — reason: no session cookie in this request");
     redirect("/admin-login");
   }
-  // Log verify result too (per your instructions), but do NOT act on it
-  const verifyResult = verifyAdminToken(token);
-  console.log("[DEBUG] verifyAdminToken result:", verifyResult);
-  console.log("[DEBUG] ADMIN LAYOUT — rendering AdminShell");
+  console.error("[ADMINDBG] verifyAdminToken result:", verifyAdminToken(token), "| rendering AdminShell");
   return <AdminShell>{children}</AdminShell>;
 }
