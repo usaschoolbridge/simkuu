@@ -23,7 +23,10 @@ export default async function AdminGroupLayout({ children }: { children: React.R
 
   if (!token) {
     console.error("[ADMINDBG] REDIRECTING TO /admin-login — reason: no session cookie in this request");
-    redirect("/admin-login");
+    // Encode what the layout actually saw into the redirect so it's observable
+    // without Vercel log access. Temporary diagnostic.
+    const dbg = `count-${all.length}_names-${all.map((c) => c.name).join(".") || "NONE"}`;
+    redirect("/admin-login?dbg=" + encodeURIComponent(dbg));
   }
   console.error("[ADMINDBG] verifyAdminToken result:", verifyAdminToken(token), "| rendering AdminShell");
   return <AdminShell>{children}</AdminShell>;
