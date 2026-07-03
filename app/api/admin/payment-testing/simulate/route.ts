@@ -27,7 +27,7 @@ const schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const guard = testingGuard(req); // admin + sandbox required
+  const guard = await testingGuard(req); // admin + sandbox required
   if (!guard.ok) return NextResponse.json({ error: guard.error }, { status: guard.status });
 
   if (!db) return NextResponse.json({ error: "DB not configured" }, { status: 503 });

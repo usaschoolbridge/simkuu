@@ -1,12 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Wifi, Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 
 export default function AdminLoginPage() {
-  useEffect(() => {
-    console.log("[DEBUG] ADMIN LOGIN PAGE mounted at", window.location.pathname);
-  }, []);
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -24,12 +21,7 @@ export default function AdminLoginPage() {
         body: JSON.stringify({ password }),
       });
 
-      console.log("[DEBUG] login response status:", res.status);
-      console.log("[DEBUG] login response ok:", res.ok);
-      console.log("[DEBUG] document.cookie after login:", document.cookie);
-
       if (res.ok) {
-        console.log("[DEBUG] navigating to /admin via window.location.href");
         window.location.href = "/admin";
       } else if (res.status === 429) {
         setError("Too many attempts. Please wait about a minute, then try once more.");

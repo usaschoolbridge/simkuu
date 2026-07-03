@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
   }
 
   await adminAudit("login_success", {});
-  const token = signAdminToken();
+  const token = await signAdminToken();
   const res = NextResponse.json({ success: true });
   const cookieOpts = {
     httpOnly: true,
@@ -41,13 +41,6 @@ export async function POST(req: NextRequest) {
     path: "/",
   };
   res.cookies.set(ADMIN_COOKIE_NAME, token, cookieOpts);
-  console.log("[DEBUG] LOGIN SUCCESS");
-  console.log("[DEBUG] runtime NEXT_RUNTIME:", process.env.NEXT_RUNTIME);
-  console.log("[DEBUG] cookie name:", ADMIN_COOKIE_NAME);
-  console.log("[DEBUG] cookie options:", JSON.stringify(cookieOpts));
-  console.log("[DEBUG] cookie token length:", token.length);
-  console.log("[DEBUG] response set-cookie header:", res.headers.get("set-cookie"));
-  console.log("[DEBUG] response status:", res.status);
   return res;
 }
 

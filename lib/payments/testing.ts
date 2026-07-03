@@ -10,7 +10,7 @@ import { getNowPaymentsProvider, isSandboxMode } from "./provider";
 import { verifyAdminToken, ADMIN_COOKIE_NAME } from "@/lib/admin-guard";
 
 /** True when the request carries a valid, unexpired admin session token. */
-export function isAdminRequest(req: NextRequest): boolean {
+export async function isAdminRequest(req: NextRequest): Promise<boolean> {
   return verifyAdminToken(req.cookies.get(ADMIN_COOKIE_NAME)?.value);
 }
 
@@ -19,11 +19,11 @@ export function isAdminRequest(req: NextRequest): boolean {
  * requires BOTH an admin session AND sandbox mode. Read-only routes only
  * require the admin session.
  */
-export function testingGuard(
+export async function testingGuard(
   req: NextRequest,
   opts: { requireSandbox?: boolean } = { requireSandbox: true }
-): { ok: true } | { ok: false; status: number; error: string } {
-  if (!isAdminRequest(req)) {
+): Promise<{ ok: true } | { ok: false; status: number; error: string }> {
+  if (!(await isAdminRequest(req))) {
     return { ok: false, status: 401, error: "Admin authentication required" };
   }
   if (opts.requireSandbox && !isSandboxMode()) {

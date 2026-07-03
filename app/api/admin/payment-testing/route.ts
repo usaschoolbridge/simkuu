@@ -11,7 +11,7 @@ import { getPaymentMode } from "@/lib/payments/provider";
 import { testingGuard, SIMULATABLE_STATUSES } from "@/lib/payments/testing";
 
 export async function GET(req: NextRequest) {
-  const guard = testingGuard(req, { requireSandbox: false });
+  const guard = await testingGuard(req, { requireSandbox: false });
   if (!guard.ok) return NextResponse.json({ error: guard.error }, { status: guard.status });
 
   if (!db) return NextResponse.json({ error: "DB not configured" }, { status: 503 });
@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  const guard = testingGuard(req); // sandbox required for destructive cleanup
+  const guard = await testingGuard(req); // sandbox required for destructive cleanup
   if (!guard.ok) return NextResponse.json({ error: guard.error }, { status: guard.status });
 
   if (!db) return NextResponse.json({ error: "DB not configured" }, { status: 503 });

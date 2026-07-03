@@ -5,9 +5,14 @@
  * a 7-day expiry, stored in the simkuu_admin_session httpOnly cookie. Every
  * /api/admin/* route must call requireAdmin() before any business logic —
  * never rely on page-level protection or hidden UI.
+ *
+ * Uses `jose` (pure-JS) rather than `jsonwebtoken` so verification behaves
+ * identically in Server Components, Route Handlers, and the Edge runtime.
+ * `jsonwebtoken` silently fails to verify inside Server Components, which
+ * previously caused the admin gate to reject valid sessions.
  */
 
-import jwt from "jsonwebtoken";
+import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -15,24 +20,28 @@ import { db } from "@/lib/db";
 export const ADMIN_COOKIE_NAME = "simkuu_admin_session";
 export const ADMIN_SESSION_DAYS = 7;
 
-function adminSecret(): string {
+function adminSecretBytes(): Uint8Array {
   const secret = process.env.ADMIN_SECRET_KEY || process.env.AUTH_SECRET;
   if (!secret && process.env.NODE_ENV === "production") {
     console.error("[SECURITY] ADMIN_SECRET_KEY / AUTH_SECRET not set — admin sessions use an insecure default.");
   }
-  return secret || "simkuu-admin-jwt-fallback-change-me";
+  return new TextEncoder().encode(secret || "simkuu-admin-jwt-fallback-change-me");
 }
 
-export function signAdminToken(): string {
-  return jwt.sign({ role: "admin" }, adminSecret(), { expiresIn: `${ADMIN_SESSION_DAYS}d` });
+export async function signAdminToken(): Promise<string> {
+  return new SignJWT({ role: "admin" })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime(`${ADMIN_SESSION_DAYS}d`)
+    .sign(adminSecretBytes());
 }
 
-/** Verify an admin JWT. Returns true only for a valid, unexpired admin token. */
-export function verifyAdminToken(token: string | undefined | null): boolean {
+/** Verify an admin JWT. Resolves true only for a valid, unexpired admin token. */
+export async function verifyAdminToken(token: string | undefined | null): Promise<boolean> {
   if (!token) return false;
   try {
-    const decoded = jwt.verify(token, adminSecret()) as jwt.JwtPayload;
-    return decoded?.role === "admin";
+    const { payload } = await jwtVerify(token, adminSecretBytes());
+    return payload?.role === "admin";
   } catch {
     return false; // invalid signature, malformed, or expired
   }
@@ -51,7 +60,7 @@ export function verifyAdminToken(token: string | undefined | null): boolean {
 export async function requireAdmin(): Promise<NextResponse | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
-  if (!verifyAdminToken(token)) {
+  if (!(await verifyAdminToken(token))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   return null;

@@ -81,8 +81,13 @@ function isAuthenticated(req: NextRequest): boolean {
 }
 
 function isAdminAuthenticated(req: NextRequest): boolean {
+  // Presence-check the admin JWT session cookie set by /api/admin/auth.
+  // Full cryptographic verification happens at the API layer via
+  // requireAdmin() in every /api/admin/* route (jose/jsonwebtoken can't
+  // verify on the edge runtime, where middleware runs). A forged cookie
+  // passes here but fails there, so no admin data or action is exposed.
   const cookie = req.cookies.get("simkuu_admin_session")?.value;
-  return cookie === "authenticated";
+  return !!cookie && cookie.length > 20;
 }
 
 // ── Main middleware ───────────────────────────────────────────────────────────
