@@ -217,6 +217,9 @@ model Plan {
   voip           Boolean      @default(false)
   international  Boolean      @default(false)
   features       String[]
+  // Structured, orderable features with per-item include/exclude toggle:
+  // [{ "label": "5G network", "included": true }, ...]  (array order = display order)
+  featureList    Json?
   badge          String?
   stripePriceId  String       @unique
   isActive       Boolean      @default(true)

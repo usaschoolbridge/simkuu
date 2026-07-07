@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin-guard";
+import { normalizeFeatureList } from "@/lib/plan-features";
 
 export const runtime = "nodejs";
 
@@ -11,9 +12,22 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   try {
     const { id } = await params;
     const body = await req.json();
+    // When featureList is provided, normalize it and keep legacy `features`
+    // (included labels) in sync so old readers stay correct.
+    const featureUpdate =
+      body.featureList !== undefined
+        ? (() => {
+            const featureList = normalizeFeatureList(body.featureList);
+            return {
+              featureList,
+              features: featureList.filter((f) => f.included).map((f) => f.label),
+            };
+          })()
+        : {};
     const plan = await db.plan.update({
       where: { id },
       data: {
+        ...featureUpdate,
         ...(body.name !== undefined && { name: body.name }),
         ...(body.price !== undefined && { price: parseFloat(body.price) }),
         ...(body.originalPrice !== undefined && { originalPrice: body.originalPrice ? parseFloat(body.originalPrice) : null }),
@@ -22,7 +36,6 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         ...(body.badge !== undefined && { badge: body.badge }),
         ...(body.fiveG !== undefined && { fiveG: body.fiveG }),
         ...(body.hotspot !== undefined && { hotspot: body.hotspot }),
-        ...(body.features !== undefined && { features: body.features }),
         ...(body.sortOrder !== undefined && { sortOrder: body.sortOrder }),
       },
     });

@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Pencil, Trash2, Eye, EyeOff, Wifi, Save, X, Loader2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, Wifi, Save, X, Loader2, Check, ArrowUp, ArrowDown } from "lucide-react";
+import { resolvePlanFeatures, type PlanFeature } from "@/lib/plan-features";
 
 type Plan = {
   id: string; name: string; carrierId: string;
@@ -10,6 +11,7 @@ type Plan = {
   data: string; price: number; originalPrice: number | null;
   fiveG: boolean; hotspot: boolean; badge: string | null;
   isActive: boolean; sortOrder: number;
+  features?: string[]; featureList?: unknown;
   _count: { orders: number };
 };
 
@@ -37,8 +39,25 @@ function EditModal({ plan, onClose, onSaved }: { plan: Plan | null; onClose: () 
   const [badge, setBadge] = useState(plan?.badge ?? "");
   const [fiveG, setFiveG] = useState(plan?.fiveG ?? true);
   const [hotspot, setHotspot] = useState(plan?.hotspot ?? false);
+  const [features, setFeatures] = useState<PlanFeature[]>(
+    plan ? resolvePlanFeatures(plan) : []
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+
+  // ── Feature editing helpers ───────────────────────────────────────────────
+  const addFeature = () => setFeatures((f) => [...f, { label: "", included: true }]);
+  const updateFeature = (i: number, patch: Partial<PlanFeature>) =>
+    setFeatures((f) => f.map((item, idx) => (idx === i ? { ...item, ...patch } : item)));
+  const removeFeature = (i: number) => setFeatures((f) => f.filter((_, idx) => idx !== i));
+  const moveFeature = (i: number, dir: -1 | 1) =>
+    setFeatures((f) => {
+      const j = i + dir;
+      if (j < 0 || j >= f.length) return f;
+      const next = [...f];
+      [next[i], next[j]] = [next[j], next[i]];
+      return next;
+    });
 
   const save = async () => {
     if (!name || !price || !data) { setError("Name, price and data are required"); return; }
@@ -46,10 +65,14 @@ function EditModal({ plan, onClose, onSaved }: { plan: Plan | null; onClose: () 
     try {
       const url = isNew ? "/api/admin/plans" : `/api/admin/plans/${plan!.id}`;
       const method = isNew ? "POST" : "PATCH";
+      // Drop blank-label rows before saving.
+      const featureList = features
+        .map((f) => ({ label: f.label.trim(), included: f.included }))
+        .filter((f) => f.label.length > 0);
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, price, originalPrice: originalPrice || null, data, carrierId, badge: badge || null, fiveG, hotspot }),
+        body: JSON.stringify({ name, price, originalPrice: originalPrice || null, data, carrierId, badge: badge || null, fiveG, hotspot, featureList }),
       });
       if (!res.ok) throw new Error("Failed to save");
       onSaved();
@@ -65,7 +88,7 @@ function EditModal({ plan, onClose, onSaved }: { plan: Plan | null; onClose: () 
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <motion.div initial={{ scale: 0.95, y: 16 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95 }}
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6" onClick={e => e.stopPropagation()}>
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-5">
           <h3 className="font-bold text-lg text-black">{isNew ? "Add new plan" : "Edit plan"}</h3>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-black/5 text-black/40"><X className="w-4 h-4" /></button>
@@ -126,6 +149,58 @@ function EditModal({ plan, onClose, onSaved }: { plan: Plan | null; onClose: () 
               <input type="checkbox" checked={hotspot} onChange={e => setHotspot(e.target.checked)} className="rounded" />
               Hotspot
             </label>
+          </div>
+
+          {/* ── Features ─────────────────────────────────────────────── */}
+          <div className="pt-2 border-t border-black/5">
+            <div className="flex items-center justify-between mb-2">
+              <label className="text-xs font-medium text-black/50">Features</label>
+              <span className="text-[11px] text-black/30">Toggle the check to include / exclude</span>
+            </div>
+            <div className="space-y-2">
+              {features.length === 0 && (
+                <p className="text-xs text-black/30 py-2">No features yet. Add your first below.</p>
+              )}
+              {features.map((f, i) => (
+                <div key={i} className="flex items-center gap-1.5">
+                  <div className="flex flex-col text-black/25">
+                    <button type="button" onClick={() => moveFeature(i, -1)} disabled={i === 0}
+                      className="hover:text-black/60 disabled:opacity-20 disabled:cursor-default" title="Move up">
+                      <ArrowUp className="w-3 h-3" />
+                    </button>
+                    <button type="button" onClick={() => moveFeature(i, 1)} disabled={i === features.length - 1}
+                      className="hover:text-black/60 disabled:opacity-20 disabled:cursor-default" title="Move down">
+                      <ArrowDown className="w-3 h-3" />
+                    </button>
+                  </div>
+                  <button type="button" onClick={() => updateFeature(i, { included: !f.included })}
+                    title={f.included ? "Included — click to exclude" : "Excluded — click to include"}
+                    className={`shrink-0 w-6 h-6 rounded-md border flex items-center justify-center transition-colors ${
+                      f.included
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-600"
+                        : "bg-black/[0.03] border-black/10 text-black/30"
+                    }`}>
+                    {f.included ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
+                  </button>
+                  <input
+                    value={f.label}
+                    onChange={e => updateFeature(i, { label: e.target.value })}
+                    placeholder="e.g. Unlimited hotspot"
+                    className={`flex-1 px-3 py-2 rounded-lg border border-black/10 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 ${
+                      f.included ? "" : "line-through text-black/40"
+                    }`}
+                  />
+                  <button type="button" onClick={() => removeFeature(i)}
+                    className="shrink-0 p-1.5 rounded-lg text-black/25 hover:text-red-500 hover:bg-red-50" title="Delete feature">
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <button type="button" onClick={addFeature}
+              className="mt-2 flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700">
+              <Plus className="w-4 h-4" /> Add feature
+            </button>
           </div>
         </div>
         <div className="flex gap-2 mt-5">

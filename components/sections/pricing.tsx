@@ -3,13 +3,14 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { Check, Sparkles, Tag, Loader2 } from "lucide-react";
+import { Check, X, Sparkles, Tag, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, StaggerReveal } from "@/components/motion/reveal";
 import { fadeUp } from "@/animations/variants";
 import { cn, discountPercent } from "@/lib/utils";
 import type { PlanInterval } from "@/types";
 import { useCurrency } from "@/contexts/currency";
+import { resolvePlanFeatures } from "@/lib/plan-features";
 
 type Interval = PlanInterval;
 
@@ -26,6 +27,7 @@ interface ApiPlan {
   hotspot: boolean;
   fiveG: boolean;
   features: string[];
+  featureList?: unknown;
   badge: string | null;
   sortOrder: number;
   inStock?: boolean;
@@ -57,14 +59,17 @@ function PlanCard({
   const savings = original > price ? discountPercent(original, price) : 0;
   const { format } = useCurrency();
 
+  // Fully dynamic: structured featureList (with include/exclude) from the DB,
+  // falling back to legacy features, then to sensible defaults for empty plans.
+  const dynamicFeatures = resolvePlanFeatures(plan);
   const features =
-    plan.features && plan.features.length > 0
-      ? plan.features
+    dynamicFeatures.length > 0
+      ? dynamicFeatures
       : [
-          `${plan.data} data`,
-          plan.fiveG ? "5G network" : "4G LTE network",
-          plan.hotspot ? "Mobile hotspot" : "No contract",
-          "Instant eSIM delivery",
+          { label: `${plan.data} data`, included: true },
+          { label: plan.fiveG ? "5G network" : "4G LTE network", included: true },
+          { label: plan.hotspot ? "Mobile hotspot" : "No contract", included: true },
+          { label: "Instant eSIM delivery", included: true },
         ];
 
   const soldOut = plan.inStock === false;
@@ -132,15 +137,22 @@ function PlanCard({
           </div>
 
           <ul className="space-y-3 mb-8 flex-1">
-            {features.map((f) => (
-              <li key={f} className="flex items-center gap-2.5 text-sm text-black/60">
+            {features.map((f, i) => (
+              <li key={`${f.label}-${i}`} className={cn(
+                "flex items-center gap-2.5 text-sm",
+                f.included ? "text-black/60" : "text-black/30"
+              )}>
                 <div className={cn(
                   "w-4.5 h-4.5 rounded-full flex items-center justify-center shrink-0",
-                  featured ? "bg-blue-100" : "bg-gray-100"
+                  f.included ? (featured ? "bg-blue-100" : "bg-gray-100") : "bg-gray-100"
                 )}>
-                  <Check className={cn("w-2.5 h-2.5", featured ? "text-blue-600" : "text-black/50")} />
+                  {f.included ? (
+                    <Check className={cn("w-2.5 h-2.5", featured ? "text-blue-600" : "text-black/50")} />
+                  ) : (
+                    <X className="w-2.5 h-2.5 text-black/30" />
+                  )}
                 </div>
-                {f}
+                <span className={cn(!f.included && "line-through")}>{f.label}</span>
               </li>
             ))}
           </ul>

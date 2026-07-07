@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin-guard";
+import { normalizeFeatureList } from "@/lib/plan-features";
 
 export const runtime = "nodejs";
 
@@ -26,6 +27,7 @@ export async function POST(req: NextRequest) {
   if (denied) return denied;
   try {
     const body = await req.json();
+    const featureList = normalizeFeatureList(body.featureList);
     const plan = await db.plan.create({
       data: {
         name: body.name,
@@ -41,7 +43,9 @@ export async function POST(req: NextRequest) {
         fiveG: body.fiveG ?? false,
         voip: body.voip ?? false,
         international: body.international ?? false,
-        features: body.features ?? [],
+        // Legacy string[] kept in sync with the included labels for old readers.
+        features: featureList.filter((f) => f.included).map((f) => f.label),
+        featureList,
         badge: body.badge ?? null,
         stripePriceId: body.stripePriceId ?? `price_${Date.now()}`,
         isActive: body.isActive ?? true,

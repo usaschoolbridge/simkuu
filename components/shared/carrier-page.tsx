@@ -3,12 +3,13 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Check, Signal, ArrowRight, Shield, Zap, Globe, Loader2 } from "lucide-react";
+import { Check, X, Signal, ArrowRight, Shield, Zap, Globe, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, StaggerReveal } from "@/components/motion/reveal";
 import { fadeUp } from "@/animations/variants";
 import { Tilt } from "@/components/motion/tilt";
 import { useCurrency } from "@/contexts/currency";
+import { resolvePlanFeatures } from "@/lib/plan-features";
 
 interface CarrierPageProps {
   name: string;
@@ -33,6 +34,7 @@ interface ApiPlan {
   fiveG: boolean;
   hotspot: boolean;
   features: string[];
+  featureList?: unknown;
   badge: string | null;
   sortOrder: number;
   inStock?: boolean;
@@ -180,10 +182,15 @@ export function CarrierPage({
               {plans.map((plan) => {
                 const price = Number(plan.price);
                 const soldOut = plan.inStock === false;
+                const dynamicFeatures = resolvePlanFeatures(plan);
                 const features =
-                  plan.features && plan.features.length > 0
-                    ? plan.features
-                    : [`${plan.data} data`, plan.fiveG ? "5G network" : "4G LTE", plan.hotspot ? "Mobile hotspot" : "No contract"];
+                  dynamicFeatures.length > 0
+                    ? dynamicFeatures
+                    : [
+                        { label: `${plan.data} data`, included: true },
+                        { label: plan.fiveG ? "5G network" : "4G LTE", included: true },
+                        { label: plan.hotspot ? "Mobile hotspot" : "No contract", included: true },
+                      ];
                 return (
                   <motion.div key={plan.id} variants={fadeUp}>
                     <Tilt maxTilt={5} className="h-full">
@@ -208,10 +215,14 @@ export function CarrierPage({
                             <span className="text-black/40">/mo</span>
                           </div>
                           <ul className="space-y-2.5 mb-6 flex-1">
-                            {features.map((f) => (
-                              <li key={f} className="flex items-center gap-2.5 text-sm text-black/60">
-                                <Check className="w-3.5 h-3.5 shrink-0" style={{ color }} />
-                                {f}
+                            {features.map((f, i) => (
+                              <li key={`${f.label}-${i}`} className={`flex items-center gap-2.5 text-sm ${f.included ? "text-black/60" : "text-black/30"}`}>
+                                {f.included ? (
+                                  <Check className="w-3.5 h-3.5 shrink-0" style={{ color }} />
+                                ) : (
+                                  <X className="w-3.5 h-3.5 shrink-0 text-black/25" />
+                                )}
+                                <span className={f.included ? "" : "line-through"}>{f.label}</span>
                               </li>
                             ))}
                           </ul>
