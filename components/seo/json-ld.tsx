@@ -126,9 +126,9 @@ export function breadcrumbSchema(items: { name: string; href: string }[]) {
 }
 
 export function articleSchema({
-  title, description, slug, datePublished, dateModified, authorName,
+  title, description, slug, datePublished, dateModified, authorName, image,
 }: {
-  title: string; description: string; slug: string;
+  title: string; description: string; slug: string; image?: string;
   datePublished: string; dateModified?: string; authorName: string;
 }) {
   return {
@@ -137,7 +137,7 @@ export function articleSchema({
     "@id": `${siteConfig.url}/blog/${slug}`,
     headline: title,
     description,
-    image: `${siteConfig.url}/og?title=${encodeURIComponent(title)}&sub=${encodeURIComponent(`${siteConfig.name} Blog`)}`,
+    image: image ?? `${siteConfig.url}/og?title=${encodeURIComponent(title)}&sub=${encodeURIComponent(`${siteConfig.name} Blog`)}`,
     datePublished,
     dateModified: dateModified ?? datePublished,
     author: { "@type": "Organization", name: authorName, url: siteConfig.url },

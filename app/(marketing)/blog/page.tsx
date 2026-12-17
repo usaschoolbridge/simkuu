@@ -21,6 +21,6 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   // Pass card data only, so the article bodies stay out of the client bundle.
-  const posts = BLOG_POSTS.map(({ slug, title, excerpt, tag, readTime, date, isoDate, featured }) => ({ slug, title, excerpt, tag, readTime, date, isoDate, featured }));
+  const posts = BLOG_POSTS.map(({ slug, title, excerpt, tag, readTime, date, isoDate, featured, image }) => ({ slug, title, excerpt, tag, readTime, date, isoDate, featured, image }));
   return <BlogContent posts={posts} />;
 }
