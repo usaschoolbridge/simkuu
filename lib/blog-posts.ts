@@ -25,6 +25,59 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "usa-esim-activation-5-minutes",
+    title: "Get a Real USA Number in 5 Minutes — or Your eSIM Is Free",
+    excerpt:
+      "How Simkuu gets your USA eSIM live in about 5 minutes, what happens if it takes longer, and how to make sure your phone is ready before you order.",
+    tag: "Guide",
+    readTime: 6,
+    date: "December 17, 2026",
+    isoDate: "2026-12-17",
+    featured: true,
+    body: [
+      { type: "p", text: "Getting a US phone number used to mean a store visit, paperwork and sometimes days of waiting for a SIM card in the mail. With an eSIM, none of that is needed. At Simkuu we go one step further: your real USA number is live in about 5 minutes, and if it isn't, your eSIM is free." },
+      { type: "h2", text: "Our 5-minute promise" },
+      { type: "p", text: "Speed is the reason most of our customers choose us, so we put a guarantee behind it. If your Simkuu eSIM isn't live within 5 minutes, your SIM is free. No forms to fill in and no argument — just message our team." },
+      { type: "p", text: "Other providers often take hours or even days to deliver a working number. We keep it to minutes because everything happens on your phone: there's nothing to ship and no store to visit." },
+      { type: "h2", text: "4 steps from order to live number" },
+      { type: "ol", items: [
+        "Message us: say hi on WhatsApp and we'll confirm your phone supports eSIM.",
+        "Pick your plan and area code: choose the plan that suits you and, if you like, a New York, Los Angeles, Texas or other area code (subject to availability).",
+        "Scan the QR code: connect to Wi-Fi and scan the QR code we send you.",
+        "You're live: turn on Wi-Fi Calling and your USA number is ready to use.",
+      ] },
+      { type: "p", text: "Total time: about 5 minutes. For detailed screens on iPhone, Pixel and Samsung, see our eSIM activation guide." },
+      { type: "h2", text: "Check your phone in 10 seconds" },
+      { type: "p", text: "The only thing that can slow you down is a phone that doesn't support eSIM. To check, open your phone's dialer and type *#06#. If you see an EID number, your phone supports eSIM. Your phone also needs to be carrier-unlocked." },
+      { type: "h2", text: "What you get with a Simkuu number" },
+      { type: "ul", items: [
+        "A real US carrier number, not an app or virtual number.",
+        "WhatsApp: register WhatsApp with your US number.",
+        "Verification codes: receive SMS codes from apps and services.",
+        "Wi-Fi Calling: call and text from anywhere you have Wi-Fi, where your device and plan support it.",
+        "Your choice of area code, on request.",
+      ] },
+      { type: "h2", text: "And if something goes wrong later?" },
+      { type: "p", text: "If your number stops working, we replace it free within 24 hours. And because our support is run by real people on WhatsApp, 24/7, you're never stuck waiting on an email ticket." },
+      { type: "h2", text: "Who it's for" },
+      { type: "ul", items: [
+        "Freelancers who want to look local to US clients.",
+        "Students and families who need one US number at home and abroad.",
+        "Travelers who want to land with a working number.",
+        "Online sellers who need a US number for their store.",
+      ] },
+      { type: "h2", text: "Quick answers" },
+      { type: "h3", text: "Is it a real USA number?" },
+      { type: "p", text: "Yes. It's a real US carrier number, not an app number." },
+      { type: "h3", text: "Can I use it outside the USA?" },
+      { type: "p", text: "Yes. With Wi-Fi Calling you can use your number from other countries, where your device and plan support it." },
+      { type: "h3", text: "Do I need to visit a store or send documents?" },
+      { type: "p", text: "No. Everything happens online and on your phone." },
+      { type: "h2", text: "Ready in 5 minutes" },
+      { type: "p", text: "Browse our USA eSIM plans or message us on WhatsApp, and a real person will help you pick the right plan today. Service note: Wi-Fi Calling, SMS, verification code delivery, international use and allowances depend on carrier, device and plan. Area codes are subject to availability." },
+    ],
+  },
+  {
     slug: "what-is-esim",
     title: "What is an eSIM? Complete Beginner's Guide",
     excerpt:
@@ -70,7 +123,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: 9,
     date: "June 10, 2026",
     isoDate: "2026-06-10",
-    featured: true,
+    featured: false,
     body: [
       { type: "p", text: "T-Mobile and Verizon are the two largest mobile networks in the United States, and both offer excellent eSIM plans. Which one is better depends on where you spend your time and what you use your phone for. Here is how they compare." },
       { type: "h2", text: "Coverage" },
