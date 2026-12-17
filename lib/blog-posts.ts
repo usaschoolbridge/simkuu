@@ -155,9 +155,9 @@ export const BLOG_POSTS: BlogPost[] = [
     featured: false,
     image: {
       src: "/images/blog/t-mobile-vs-verizon.jpg",
-      alt: "Two glowing network rings labelled T-Mobile and Verizon facing off over a night city, with coverage, 5G speed and price tags",
+      alt: "Two people holding up phones at night, with glowing T-Mobile and Verizon signal rings facing off above them",
       // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
-      source: "https://unsplash.com/photos/illuminated-cityscape-at-night-with-glowing-buildings-hjpsfCcnU6A",
+      source: "https://unsplash.com/photos/people-recording-car-drift-at-night-17_EIxl-NxU",
     },
     body: [
       { type: "p", text: "T-Mobile and Verizon are the two largest mobile networks in the United States, and both offer excellent eSIM plans. Which one is better depends on where you spend your time and what you use your phone for. Here is how they compare." },
@@ -249,9 +249,9 @@ export const BLOG_POSTS: BlogPost[] = [
     featured: false,
     image: {
       src: "/images/blog/best-esim-plans-2026.jpg",
-      alt: "Three holographic eSIM plan cards, starter, unlimited and travel, floating above a 2026 city skyline",
+      alt: "Man on a city rooftop at night looking at his phone, with holographic starter, unlimited and travel eSIM plan cards floating above",
       // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
-      source: "https://unsplash.com/photos/city-skyline-at-dusk-with-illuminated-buildings--EgZ0J91Npw",
+      source: "https://unsplash.com/photos/man-sitting-on-top-of-building-during-nighttime-hCqXi7ENGPo",
     },
     body: [
       { type: "p", text: "There is no single best USA eSIM plan for everyone. The right plan depends on where you'll be, how much data you use and whether you need a US phone number for calls and verification texts. This guide walks through what to look for and which type of plan suits each situation." },
@@ -289,9 +289,9 @@ export const BLOG_POSTS: BlogPost[] = [
     featured: false,
     image: {
       src: "/images/blog/mvno-explained.jpg",
-      alt: "Network diagram of MVNO nodes linked to one major network hub on a cell tower at dusk",
+      alt: "Busy city street at night where glowing lines link each person's phone to MVNO tags and one shared network hub",
       // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
-      source: "https://unsplash.com/photos/black-metal-tower-under-blue-sky-during-night-time-ETRuD8QGl_M",
+      source: "https://unsplash.com/photos/young-woman-walking-on-a-busy-city-street-at-night-y8MvYfgcklY",
     },
     body: [
       { type: "p", text: "An MVNO (Mobile Virtual Network Operator) is a mobile service provider that doesn't own its own towers. Instead, it buys network capacity wholesale from a major carrier such as T-Mobile, Verizon or AT&T and resells it under its own plans. Many well-known US prepaid brands are MVNOs." },
