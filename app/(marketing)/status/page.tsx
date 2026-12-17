@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "System Status | Simkuu",
+  title: "System Status",
   description: "Real-time status of Simkuu services — API, eSIM delivery, payment gateway, and support portal.",
   alternates: { canonical: `${siteConfig.url}/status` },
   openGraph: {

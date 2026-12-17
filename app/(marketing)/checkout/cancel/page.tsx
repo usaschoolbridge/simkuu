@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Wifi, HelpCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Payment Cancelled — Simkuu",
+  title: "Payment Cancelled",
   robots: { index: false, follow: false },
 };
 

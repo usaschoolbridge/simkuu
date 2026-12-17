@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Careers at Simkuu | Join Our Team",
+  title: "Careers — Join Our Team",
   description: "Join the team building the future of USA mobile connectivity. Explore open positions at Simkuu.",
   alternates: { canonical: `${siteConfig.url}/careers` },
   openGraph: {

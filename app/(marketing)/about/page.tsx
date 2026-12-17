@@ -6,7 +6,7 @@ import { Users, Zap, Shield, Globe } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "About Simkuu — Premium USA eSIM Marketplace",
+  title: "About Us — Premium USA eSIM Marketplace",
   description: "Learn about Simkuu — the premium USA eSIM marketplace built for modern connectivity.",
   alternates: { canonical: `${siteConfig.url}/about` },
   openGraph: {

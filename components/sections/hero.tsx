@@ -253,7 +253,7 @@ export function HeroSection() {
                 animate="visible"
                 className="font-display text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] tracking-tight text-black mb-4"
               >
-                Real USA<br />Numbers
+                USA eSIM with<br />Real US Numbers
               </motion.h1>
 
               {/* Subheading pill row */}

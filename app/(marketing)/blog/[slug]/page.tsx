@@ -1,73 +1,124 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-
-// Static sample posts for now
-const SAMPLE_POSTS: Record<string, { title: string; date: string; content: string; description: string }> = {
-  "how-to-activate-esim-usa": {
-    title: "How to Activate Your eSIM in the USA",
-    date: "January 15, 2025",
-    description: "Step-by-step guide to activating your Simkuu eSIM on any compatible device.",
-    content: `eSIM technology makes it easier than ever to get connected in the USA without needing a physical SIM card. Here's how to activate yours...`,
-  },
-  "tmobile-vs-verizon-esim": {
-    title: "T-Mobile vs Verizon eSIM: Which is Better?",
-    date: "January 10, 2025",
-    description: "A detailed comparison of T-Mobile and Verizon eSIM coverage, speeds, and pricing.",
-    content: `Choosing between T-Mobile and Verizon for your USA eSIM? We break down coverage, pricing, and performance...`,
-  },
-  "best-esim-for-tourists-usa": {
-    title: "Best eSIM Plans for Tourists Visiting the USA",
-    date: "January 5, 2025",
-    description: "Find the perfect eSIM plan for your trip to the United States.",
-    content: `Planning a trip to the USA? A Simkuu eSIM is the most convenient way to stay connected...`,
-  },
-};
+import { ArrowLeft, Clock } from "lucide-react";
+import { BLOG_POSTS, getBlogPost, type BlogBlock } from "@/lib/blog-posts";
+import { JsonLd, articleSchema, breadcrumbSchema } from "@/components/seo/json-ld";
+import { siteConfig } from "@/config/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Pre-render every post; any other slug is a real 404 (not a soft 404).
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return BLOG_POSTS.map((p) => ({ slug: p.slug }));
+}
+
+function ogImage(title: string) {
+  return `${siteConfig.url}/og?title=${encodeURIComponent(title)}&sub=${encodeURIComponent("Simkuu Blog")}`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = SAMPLE_POSTS[slug];
-  if (!post) return { title: "Post Not Found | Simkuu Blog" };
+  const post = getBlogPost(slug);
+  if (!post) return { title: "Post Not Found", robots: { index: false } };
+  const url = `${siteConfig.url}/blog/${slug}`;
   return {
-    title: `${post.title} | Simkuu Blog`,
-    description: post.description,
-    alternates: { canonical: `https://simkuu.com/blog/${slug}` },
-    openGraph: { title: post.title, description: post.description, url: `https://simkuu.com/blog/${slug}` },
+    title: post.title,
+    description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url,
+      siteName: siteConfig.name,
+      type: "article",
+      publishedTime: post.isoDate,
+      images: [{ url: ogImage(post.title), width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [ogImage(post.title)], site: "@simkuu" },
   };
+}
+
+function Block({ block }: { block: BlogBlock }) {
+  switch (block.type) {
+    case "h2":
+      return <h2 className="font-display text-2xl md:text-3xl font-bold text-black mt-12 mb-4">{block.text}</h2>;
+    case "h3":
+      return <h3 className="font-display text-xl font-bold text-black mt-8 mb-3">{block.text}</h3>;
+    case "ul":
+      return (
+        <ul className="list-disc pl-6 space-y-2 mb-6 text-black/70 leading-relaxed">
+          {block.items.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      );
+    case "ol":
+      return (
+        <ol className="list-decimal pl-6 space-y-2 mb-6 text-black/70 leading-relaxed">
+          {block.items.map((item) => <li key={item}>{item}</li>)}
+        </ol>
+      );
+    default:
+      return <p className="text-black/70 leading-relaxed mb-5">{block.text}</p>;
+  }
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = SAMPLE_POSTS[slug];
+  const post = getBlogPost(slug);
   if (!post) notFound();
+
+  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
     <div className="min-h-screen bg-white">
+      <JsonLd
+        data={[
+          articleSchema({ title: post.title, description: post.excerpt, slug: post.slug, datePublished: post.isoDate, authorName: `${siteConfig.name} Team` }),
+          breadcrumbSchema([
+            { name: "Home", href: "/" },
+            { name: "Blog", href: "/blog" },
+            { name: post.title, href: `/blog/${post.slug}` },
+          ]),
+        ]}
+      />
       <div className="bg-gradient-to-br from-blue-50 to-purple-50 border-b border-black/[0.06]">
         <div className="container-xl py-16">
           <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black transition-colors mb-6">
             <ArrowLeft className="w-4 h-4" /> Back to Blog
           </Link>
-          <p className="text-sm text-blue-600 font-medium mb-3">{post.date}</p>
+          <p className="flex items-center gap-3 text-sm text-blue-600 font-medium mb-3">
+            <time dateTime={post.isoDate}>{post.date}</time>
+            <span className="flex items-center gap-1 text-black/40"><Clock className="w-3.5 h-3.5" /> {post.readTime} min read</span>
+          </p>
           <h1 className="font-display text-3xl md:text-5xl font-bold text-black max-w-3xl">{post.title}</h1>
         </div>
       </div>
-      <div className="container-xl py-16">
+      <article className="container-xl py-16">
         <div className="max-w-3xl mx-auto">
-          <p className="text-lg text-black/60 leading-relaxed mb-8">{post.description}</p>
-          <div className="prose prose-gray max-w-none">
-            <p>{post.content}</p>
-          </div>
-          <div className="mt-16 pt-8 border-t border-black/[0.06]">
+          <p className="text-lg text-black/60 leading-relaxed mb-8">{post.excerpt}</p>
+          {post.body.map((block, i) => <Block key={i} block={block} />)}
+          <div className="mt-16 pt-8 border-t border-black/[0.06] flex flex-wrap gap-3">
             <Link href="/plans" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold text-sm hover:opacity-90 transition-opacity">
-              Get Your eSIM Now →
+              Browse USA eSIM Plans →
+            </Link>
+            <Link href="/coverage" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-black/10 text-black font-semibold text-sm hover:bg-black/[0.03] transition-colors">
+              Check Coverage
             </Link>
           </div>
+          <div className="mt-16">
+            <h2 className="font-display text-xl font-bold text-black mb-4">More from the blog</h2>
+            <ul className="space-y-3">
+              {related.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className="text-blue-600 hover:underline">{p.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
+      </article>
     </div>
   );
 }

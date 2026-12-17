@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { CheckoutPage } from "@/components/checkout/checkout-page";
 
 export const metadata: Metadata = {
-  title: "Checkout — Simkuu",
+  title: "Checkout",
   description: "Complete your USA eSIM purchase securely.",
   robots: { index: false, follow: false },
 };

@@ -5,15 +5,10 @@ import { motion } from "framer-motion";
 import { Reveal, StaggerReveal } from "@/components/motion/reveal";
 import { fadeUp } from "@/animations/variants";
 import { BookOpen, Clock, ArrowRight } from "lucide-react";
+import type { BlogPost } from "@/lib/blog-posts";
 
-const POSTS = [
-  { slug: "what-is-esim", title: "What is an eSIM? Complete Beginner's Guide", excerpt: "Everything you need to know about embedded SIM technology — how it works, which phones support it, and why it's replacing physical SIM cards.", tag: "Guide", readTime: 7, date: "June 15, 2026", featured: true },
-  { slug: "t-mobile-vs-verizon", title: "T-Mobile vs Verizon: Which Network is Right for You?", excerpt: "We compare coverage, speeds, pricing, and reliability head-to-head so you can make the best choice for your lifestyle.", tag: "Comparison", readTime: 9, date: "June 10, 2026", featured: true },
-  { slug: "esim-activation-guide", title: "How to Activate Your eSIM in Under 2 Minutes", excerpt: "Step-by-step activation guide for iPhone, Android, and Samsung Galaxy devices. QR code method and manual entry covered.", tag: "Tutorial", readTime: 5, date: "June 5, 2026", featured: false },
-  { slug: "best-esim-plans-2026", title: "Best USA eSIM Plans in 2026", excerpt: "We reviewed every major carrier and ranked the best value eSIM plans by data, price, and network quality.", tag: "Review", readTime: 11, date: "June 1, 2026", featured: false },
-  { slug: "mvno-explained", title: "MVNOs Explained: How to Get T-Mobile at Half the Price", excerpt: "Mobile Virtual Network Operators run on the same towers as the big carriers. Here's how they work and why you should care.", tag: "Education", readTime: 6, date: "May 28, 2026", featured: false },
-  { slug: "5g-esim-guide", title: "5G eSIM: What You Need to Know in 2026", excerpt: "Not all 5G is created equal. We break down the difference between Sub-6, mmWave, and C-Band 5G and which eSIM gives you access.", tag: "Guide", readTime: 8, date: "May 22, 2026", featured: false },
-];
+export type BlogCard = Omit<BlogPost, "body">;
+
 
 const TAG_COLORS: Record<string, string> = {
   Guide: "bg-blue-50 text-blue-600 border-blue-100",
@@ -23,7 +18,7 @@ const TAG_COLORS: Record<string, string> = {
   Education: "bg-cyan-50 text-cyan-600 border-cyan-100",
 };
 
-function PostCard({ post, large = false }: { post: typeof POSTS[0]; large?: boolean }) {
+function PostCard({ post, large = false }: { post: BlogCard; large?: boolean }) {
   return (
     <motion.article variants={fadeUp}>
       <Link href={`/blog/${post.slug}`} className="group block h-full">
@@ -49,9 +44,9 @@ function PostCard({ post, large = false }: { post: typeof POSTS[0]; large?: bool
   );
 }
 
-export function BlogContent() {
-  const featured = POSTS.filter((p) => p.featured);
-  const rest = POSTS.filter((p) => !p.featured);
+export function BlogContent({ posts }: { posts: BlogCard[] }) {
+  const featured = posts.filter((p) => p.featured);
+  const rest = posts.filter((p) => !p.featured);
 
   return (
     <section className="pt-32 pb-16">

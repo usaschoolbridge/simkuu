@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { RegisterForm } from "@/components/auth/register-form";
 
 export const metadata: Metadata = {
-  title: "Create Account — Simkuu",
+  title: "Create Account",
   description:
     "Sign up for Simkuu and get instant access to premium USA eSIMs from T-Mobile, Verizon, AT&T and more.",
   openGraph: {

@@ -137,10 +137,10 @@ export function articleSchema({
     "@id": `${siteConfig.url}/blog/${slug}`,
     headline: title,
     description,
-    image: `${siteConfig.url}/og/blog/${slug}.png`,
+    image: `${siteConfig.url}/og?title=${encodeURIComponent(title)}&sub=${encodeURIComponent(`${siteConfig.name} Blog`)}`,
     datePublished,
     dateModified: dateModified ?? datePublished,
-    author: { "@type": "Person", name: authorName },
+    author: { "@type": "Organization", name: authorName, url: siteConfig.url },
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
       "@type": "Organization",

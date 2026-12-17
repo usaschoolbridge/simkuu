@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Cancellation Policy | Simkuu",
+  title: "Cancellation Policy",
   description: "Learn how to cancel your Simkuu eSIM subscription, what happens after cancellation, and how refunds are handled.",
   alternates: { canonical: `${siteConfig.url}/cancellation` },
   openGraph: {

@@ -24,7 +24,7 @@ const HOME_FAQS = [
 ];
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — ${siteConfig.tagline}`,
+  title: { absolute: "USA eSIM Plans — T-Mobile, Verizon & AT&T, No Contract | Simkuu" },
   description: siteConfig.description,
   alternates: {
     canonical: siteConfig.url,
