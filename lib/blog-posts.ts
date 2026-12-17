@@ -111,9 +111,10 @@ export const BLOG_POSTS: BlogPost[] = [
     isoDate: "2026-06-15",
     featured: true,
     image: {
-      id: "1759835358721-92ec5e8f80d2",
-      alt: "Smartphone being slipped into a jeans pocket",
-      source: "https://unsplash.com/photos/smartphone-being-placed-in-a-jeans-pocket-s3BvVlBmJNs",
+      src: "/images/blog/what-is-esim.jpg",
+      alt: "Plastic SIM card dissolving into glowing pixels that form a digital eSIM chip on a phone screen",
+      // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
+      source: "https://unsplash.com/photos/person-holding-white-iphone-5-c-roJv_dmHKVA",
     },
     body: [
       { type: "p", text: "An eSIM (embedded SIM) is a SIM card that is built into your phone instead of being a small plastic card you push into a tray. It does the same job as a physical SIM: it identifies you to a mobile network so you can make calls, send texts and use data. The difference is that your carrier profile is downloaded to the phone over the internet, usually by scanning a QR code." },
@@ -153,9 +154,10 @@ export const BLOG_POSTS: BlogPost[] = [
     isoDate: "2026-06-10",
     featured: false,
     image: {
-      id: "1640936343842-268f9d87e764",
-      alt: "Two smartphones side by side on a white surface",
-      source: "https://unsplash.com/photos/two-cell-phones-side-by-side-on-a-white-surface-aD6mY43V_QQ",
+      src: "/images/blog/t-mobile-vs-verizon.jpg",
+      alt: "Two glowing network rings labelled T-Mobile and Verizon facing off over a night city, with coverage, 5G speed and price tags",
+      // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
+      source: "https://unsplash.com/photos/illuminated-cityscape-at-night-with-glowing-buildings-hjpsfCcnU6A",
     },
     body: [
       { type: "p", text: "T-Mobile and Verizon are the two largest mobile networks in the United States, and both offer excellent eSIM plans. Which one is better depends on where you spend your time and what you use your phone for. Here is how they compare." },
@@ -190,9 +192,10 @@ export const BLOG_POSTS: BlogPost[] = [
     isoDate: "2026-06-05",
     featured: false,
     image: {
-      id: "1595079676339-1534801ad6cf",
-      alt: "Hand holding a smartphone that shows a QR code on screen",
-      source: "https://unsplash.com/photos/black-android-smartphone-displaying-qr-code-Q6uqw_Hjye8",
+      src: "/images/blog/esim-activation-guide.jpg",
+      alt: "Phone scanning a holographic eSIM QR code with steps: scan, install, go live",
+      // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
+      source: "https://unsplash.com/photos/person-holding-smartphone-at-night-lTUyP3RaLpw",
     },
     body: [
       { type: "p", text: "Once you have bought your Simkuu eSIM, you'll receive an email with your activation QR code. Activation takes about two minutes. Before you start, make sure that:" },
@@ -245,9 +248,10 @@ export const BLOG_POSTS: BlogPost[] = [
     isoDate: "2026-06-01",
     featured: false,
     image: {
-      id: "1713810186769-22021db83cc8",
-      alt: "Traveler sitting with luggage in a station, checking her phone",
-      source: "https://unsplash.com/photos/a-woman-sitting-on-a-bench-using-a-cell-phone-U5kUZpvicPo",
+      src: "/images/blog/best-esim-plans-2026.jpg",
+      alt: "Three holographic eSIM plan cards, starter, unlimited and travel, floating above a 2026 city skyline",
+      // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
+      source: "https://unsplash.com/photos/city-skyline-at-dusk-with-illuminated-buildings--EgZ0J91Npw",
     },
     body: [
       { type: "p", text: "There is no single best USA eSIM plan for everyone. The right plan depends on where you'll be, how much data you use and whether you need a US phone number for calls and verification texts. This guide walks through what to look for and which type of plan suits each situation." },
@@ -284,9 +288,10 @@ export const BLOG_POSTS: BlogPost[] = [
     isoDate: "2026-05-28",
     featured: false,
     image: {
-      id: "1770958252538-bab8ac9b4e1a",
-      alt: "Mobile network cell tower against a clear blue sky",
-      source: "https://unsplash.com/photos/cell-tower-against-a-clear-blue-sky-rxvG70_qzXQ",
+      src: "/images/blog/mvno-explained.jpg",
+      alt: "Network diagram of MVNO nodes linked to one major network hub on a cell tower at dusk",
+      // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
+      source: "https://unsplash.com/photos/black-metal-tower-under-blue-sky-during-night-time-ETRuD8QGl_M",
     },
     body: [
       { type: "p", text: "An MVNO (Mobile Virtual Network Operator) is a mobile service provider that doesn't own its own towers. Instead, it buys network capacity wholesale from a major carrier such as T-Mobile, Verizon or AT&T and resells it under its own plans. Many well-known US prepaid brands are MVNOs." },
@@ -320,9 +325,10 @@ export const BLOG_POSTS: BlogPost[] = [
     isoDate: "2026-05-22",
     featured: false,
     image: {
-      id: "1557174360-3f4f7c724501",
-      alt: "Red and white telecom tower with 5G and mobile antennas above trees",
-      source: "https://unsplash.com/photos/red-and-grey-cell-site-8q-g0uY6jU8",
+      src: "/images/blog/5g-esim-guide.jpg",
+      alt: "Cell tower at night sending 5G signal waves, with a glowing 5G sign and a speed gauge",
+      // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
+      source: "https://unsplash.com/photos/white-and-red-metal-satellite-tower-during-nighttime-q1bPJfULENA",
     },
     body: [
       { type: "p", text: "Seeing '5G' on your phone doesn't always mean the same thing. US carriers use three kinds of spectrum for 5G, and which one you're connected to makes a big difference to speed." },
