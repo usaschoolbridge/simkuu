@@ -33,9 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: siteConfig.name,
       type: "article",
       publishedTime: post.isoDate,
-      images: [{ url: blogImageUrl(post.image, 1200, 630), width: 1200, height: 630, alt: post.image.alt }],
+      images: [{ url: blogImageUrl(post.image, 1200, 630, true), width: 1200, height: 630, alt: post.image.alt }],
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [blogImageUrl(post.image, 1200, 630)], site: "@simkuu" },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [blogImageUrl(post.image, 1200, 630, true)], site: "@simkuu" },
   };
 }
 
@@ -73,7 +73,7 @@ export default async function BlogPostPage({ params }: Props) {
     <div className="min-h-screen bg-white">
       <JsonLd
         data={[
-          articleSchema({ title: post.title, description: post.excerpt, slug: post.slug, datePublished: post.isoDate, authorName: `${siteConfig.name} Team`, image: blogImageUrl(post.image, 1200, 630) }),
+          articleSchema({ title: post.title, description: post.excerpt, slug: post.slug, datePublished: post.isoDate, authorName: `${siteConfig.name} Team`, image: blogImageUrl(post.image, 1200, 630, true) }),
           breadcrumbSchema([
             { name: "Home", href: "/" },
             { name: "Blog", href: "/blog" },

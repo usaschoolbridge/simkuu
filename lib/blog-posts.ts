@@ -10,14 +10,17 @@ export type BlogBlock =
 
 export type BlogImage = {
   /** Unsplash photo id (the part after images.unsplash.com/photo-). Free to use commercially under the Unsplash License. */
-  id: string;
+  id?: string;
+  /** Local image under /public, used instead of an Unsplash id (already sized 1600x900). */
+  src?: string;
   alt: string;
   /** Unsplash photo page, for reference */
   source: string;
 };
 
 /** Cropped, CDN-served image URL for a blog photo. */
-export function blogImageUrl(image: BlogImage, width: number, height: number): string {
+export function blogImageUrl(image: BlogImage, width: number, height: number, absolute = false): string {
+  if (image.src) return absolute ? `https://simkuu.com${image.src}` : image.src;
   return `https://images.unsplash.com/photo-${image.id}?w=${width}&h=${height}&fit=crop&crop=entropy&auto=format&q=75`;
 }
 
@@ -49,9 +52,10 @@ export const BLOG_POSTS: BlogPost[] = [
     isoDate: "2026-12-17",
     featured: true,
     image: {
-      id: "1595079676714-d804bc1095b4",
-      alt: "Hand holding a smartphone showing an eSIM activation QR code",
-      source: "https://unsplash.com/photos/black-samsung-android-smartphone-displaying-qr-code-QuZThQoxwm4",
+      src: "/images/blog/esim-5-minute-activation.jpg",
+      alt: "Glowing eSIM chip hologram above an open hand, labelled 5:00 minutes and live USA number",
+      // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
+      source: "https://unsplash.com/photos/persons-palm-72Wesju1Hbw",
     },
     body: [
       { type: "p", text: "Getting a US phone number used to mean a store visit, paperwork and sometimes days of waiting for a SIM card in the mail. With an eSIM, none of that is needed. At Simkuu we go one step further: your real USA number is live in about 5 minutes, and if it isn't, your eSIM is free." },
