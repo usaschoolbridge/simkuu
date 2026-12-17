@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Reveal, StaggerReveal } from "@/components/motion/reveal";
 import { fadeUp } from "@/animations/variants";
 import { BookOpen, Clock, ArrowRight } from "lucide-react";
-import type { BlogPost } from "@/lib/blog-posts";
+import { blogImageUrl, type BlogPost } from "@/lib/blog-posts";
 
 export type BlogCard = Omit<BlogPost, "body">;
 
@@ -23,8 +24,15 @@ function PostCard({ post, large = false }: { post: BlogCard; large?: boolean }) 
     <motion.article variants={fadeUp}>
       <Link href={`/blog/${post.slug}`} className="group block h-full">
         <div className={`h-full rounded-2xl bg-white border border-black/[0.06] shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden ${large ? "flex flex-col md:flex-row" : ""}`}>
-          <div className={`bg-gradient-to-br from-blue-50 via-purple-50 to-cyan-50 flex items-center justify-center ${large ? "md:w-2/5 h-48 md:h-auto" : "h-44"}`}>
-            <BookOpen className="w-10 h-10 text-blue-300" />
+          <div className={`relative overflow-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-cyan-50 ${large ? "md:w-2/5 h-48 md:h-auto md:min-h-64" : "h-44"}`}>
+            <Image
+              src={blogImageUrl(post.image, 800, 500)}
+              alt={post.image.alt}
+              fill
+              unoptimized
+              sizes={large ? "(min-width: 768px) 40vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
           </div>
           <div className={`p-6 flex flex-col ${large ? "flex-1" : ""}`}>
             <div className="flex items-center gap-3 mb-3">

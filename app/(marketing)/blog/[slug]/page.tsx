@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Clock } from "lucide-react";
-import { BLOG_POSTS, getBlogPost, type BlogBlock } from "@/lib/blog-posts";
+import Image from "next/image";
+import { BLOG_POSTS, blogImageUrl, getBlogPost, type BlogBlock } from "@/lib/blog-posts";
 import { JsonLd, articleSchema, breadcrumbSchema } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
 
@@ -15,9 +16,6 @@ export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
 }
 
-function ogImage(title: string) {
-  return `${siteConfig.url}/og?title=${encodeURIComponent(title)}&sub=${encodeURIComponent("Simkuu Blog")}`;
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -35,9 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: siteConfig.name,
       type: "article",
       publishedTime: post.isoDate,
-      images: [{ url: ogImage(post.title), width: 1200, height: 630 }],
+      images: [{ url: blogImageUrl(post.image, 1200, 630), width: 1200, height: 630, alt: post.image.alt }],
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [ogImage(post.title)], site: "@simkuu" },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [blogImageUrl(post.image, 1200, 630)], site: "@simkuu" },
   };
 }
 
@@ -75,7 +73,7 @@ export default async function BlogPostPage({ params }: Props) {
     <div className="min-h-screen bg-white">
       <JsonLd
         data={[
-          articleSchema({ title: post.title, description: post.excerpt, slug: post.slug, datePublished: post.isoDate, authorName: `${siteConfig.name} Team` }),
+          articleSchema({ title: post.title, description: post.excerpt, slug: post.slug, datePublished: post.isoDate, authorName: `${siteConfig.name} Team`, image: blogImageUrl(post.image, 1200, 630) }),
           breadcrumbSchema([
             { name: "Home", href: "/" },
             { name: "Blog", href: "/blog" },
@@ -97,6 +95,17 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
       <article className="container-xl py-16">
         <div className="max-w-3xl mx-auto">
+          <figure className="relative aspect-[16/9] -mt-28 mb-10 overflow-hidden rounded-2xl shadow-lg bg-gradient-to-br from-blue-50 to-purple-50">
+            <Image
+              src={blogImageUrl(post.image, 1200, 675)}
+              alt={post.image.alt}
+              fill
+              priority
+              unoptimized
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="object-cover"
+            />
+          </figure>
           <p className="text-lg text-black/60 leading-relaxed mb-8">{post.excerpt}</p>
           {post.body.map((block, i) => <Block key={i} block={block} />)}
           <div className="mt-16 pt-8 border-t border-black/[0.06] flex flex-wrap gap-3">
