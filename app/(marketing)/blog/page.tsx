@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LazyBlogContent as BlogContent } from "@/components/lazy";
 
 import { siteConfig } from "@/config/site";
+import { BLOG_POSTS } from "@/lib/blog-posts";
 
 export const metadata: Metadata = {
   title: "Blog — eSIM Tips, News & Activation Guides",
@@ -19,5 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  return <BlogContent />;
+  // Pass card data only, so the article bodies stay out of the client bundle.
+  const posts = BLOG_POSTS.map(({ slug, title, excerpt, tag, readTime, date, isoDate, featured }) => ({ slug, title, excerpt, tag, readTime, date, isoDate, featured }));
+  return <BlogContent posts={posts} />;
 }

@@ -12,12 +12,13 @@ export default function robots(): MetadataRoute.Robots {
           "/dashboard/",
           "/checkout/",
           "/api/",
-          "/_next/",
         ],
       },
       {
-        // Block aggressive AI scrapers that ignore ToS
-        userAgent: ["GPTBot", "ChatGPT-User", "CCBot", "anthropic-ai", "Claude-Web"],
+        // Bulk dataset scraper only. Search and AI-answer crawlers (Googlebot,
+        // Bingbot, GPTBot, ChatGPT-User, ClaudeBot, PerplexityBot) are allowed so
+        // Simkuu can show up in AI search answers.
+        userAgent: ["CCBot"],
         disallow: ["/"],
       },
     ],

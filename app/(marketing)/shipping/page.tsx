@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Shipping & Delivery Policy | Simkuu",
+  title: "Shipping & Delivery Policy",
   description: "Simkuu sells 100% digital eSIM products. No physical shipping. eSIM QR codes are delivered to your email within minutes of purchase.",
   alternates: { canonical: `${siteConfig.url}/shipping` },
   openGraph: {

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { SuccessPage } from "@/components/checkout/success-page";
 
 export const metadata: Metadata = {
-  title: "Order Confirmed — Simkuu",
+  title: "Order Confirmed",
   robots: { index: false, follow: false },
 };
 

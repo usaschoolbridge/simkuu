@@ -6,7 +6,7 @@ import { Mail, MessageSquare, Clock, Phone, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Contact Simkuu — Support & Business Enquiries",
+  title: "Contact Us — Support & Business Enquiries",
   description: "Get in touch with Simkuu support. Email, phone, WhatsApp, or fill in our contact form. Response within 24 hours.",
   alternates: { canonical: `${siteConfig.url}/contact` },
   openGraph: {
