@@ -49,9 +49,9 @@ export const BLOG_POSTS: BlogPost[] = [
     isoDate: "2026-12-17",
     featured: true,
     image: {
-      id: "1789490071269-9455eff7a5db",
-      alt: "Woman on a New York City street using her smartphone, with a yellow taxi behind her",
-      source: "https://unsplash.com/photos/woman-using-phone-in-new-york-9AMb2BtvbcU",
+      id: "1595079676714-d804bc1095b4",
+      alt: "Hand holding a smartphone showing an eSIM activation QR code",
+      source: "https://unsplash.com/photos/black-samsung-android-smartphone-displaying-qr-code-QuZThQoxwm4",
     },
     body: [
       { type: "p", text: "Getting a US phone number used to mean a store visit, paperwork and sometimes days of waiting for a SIM card in the mail. With an eSIM, none of that is needed. At Simkuu we go one step further: your real USA number is live in about 5 minutes, and if it isn't, your eSIM is free." },
