@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 const FAQS = [
-  { q: "How do I activate my eSIM?", a: "Go to Settings → Mobile Data → Add eSIM on your device. Scan the QR code from your dashboard or enter the activation code manually. The process takes under 2 minutes." },
+  { q: "How do I activate my eSIM?", a: "Go to Settings → Mobile Data → Add eSIM on your device. Scan the QR code from your dashboard or enter the activation code manually. Your eSIM is live within 5 minutes, or it's free." },
   { q: "My eSIM isn't connecting — what should I do?", a: "Restart your device after activation. Ensure your device is 5G/LTE compatible. Check that eSIM is set as the active data line in Settings → Mobile Data." },
   { q: "Can I use my eSIM on multiple devices?", a: "Each eSIM is tied to a single device. To use on a different device, you'll need to purchase a new eSIM plan. Transfers between devices are not supported." },
   { q: "How long does it take to receive my eSIM?", a: "Your eSIM QR code is delivered instantly to your dashboard and email after purchase — no waiting required." },

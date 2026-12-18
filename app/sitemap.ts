@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { BLOG_POSTS } from "@/lib/blog-posts";
+import { KB_ARTICLES } from "@/lib/kb-articles";
+import { LANDING_PAGES } from "@/lib/landing-pages";
 
 const BASE = siteConfig.url;
 
@@ -45,5 +47,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...blogEntries];
+  const landingEntries: MetadataRoute.Sitemap = Object.values(LANDING_PAGES).map((p) => ({
+    url: `${BASE}/${p.slug}`,
+    lastModified: new Date(p.updated),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  const kbEntries: MetadataRoute.Sitemap = KB_ARTICLES.map((a) => ({
+    url: `${BASE}/kb/${a.slug}`,
+    lastModified: new Date(a.updated),
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
+  return [...staticEntries, ...landingEntries, ...blogEntries, ...kbEntries];
 }

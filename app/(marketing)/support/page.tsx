@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: "How do I install my eSIM?",
-    a: "After purchasing, you'll receive an email with a QR code. On iPhone: Settings → Cellular → Add eSIM → Use QR Code. On Android: Settings → Network → SIM → Add eSIM. Scan the QR code and follow the on-screen instructions. It takes under 2 minutes.",
+    a: "After purchasing, you'll receive an email with a QR code. On iPhone: Settings → Cellular → Add eSIM → Use QR Code. On Android: Settings → Network → SIM → Add eSIM. Scan the QR code and follow the on-screen instructions. Your eSIM is live within 5 minutes, or it's free.",
   },
   {
     q: "Is my device compatible with eSIM?",
@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: "What networks do you offer?",
-    a: "We offer eSIM plans on T-Mobile (nationwide 5G, 99% coverage), Verizon (Ultra Wideband 5G, 98% coverage), AT&T (5G/FirstNet, 97% coverage), and T-Mobile MVNO networks. Each network has different plan options and pricing.",
+    a: "We offer eSIM plans on T-Mobile, Verizon and AT&T, plus a lower-cost MVNO option that runs on the T-Mobile network. Each network has different plan options and pricing; see the plans page for current prices.",
   },
   {
     q: "What happens to my eSIM if I cancel?",

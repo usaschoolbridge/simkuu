@@ -7,11 +7,11 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "About Us — Premium USA eSIM Marketplace",
-  description: "Learn about Simkuu — the premium USA eSIM marketplace built for modern connectivity.",
+  description: "About Simkuu Inc.: a USA eSIM provider trusted by 50,000+ customers, many of them Indians in the USA. Real US numbers on T-Mobile, Verizon and AT&T, live in 5 minutes or free.",
   alternates: { canonical: `${siteConfig.url}/about` },
   openGraph: {
     title: "About Simkuu — Premium USA eSIM Marketplace",
-    description: "Learn about Simkuu — the premium USA eSIM marketplace built for modern connectivity.",
+    description: "About Simkuu Inc.: a USA eSIM provider trusted by 50,000+ customers, many of them Indians in the USA. Real US numbers on T-Mobile, Verizon and AT&T, live in 5 minutes or free.",
     url: `${siteConfig.url}/about`,
     siteName: siteConfig.name,
     images: [{ url: `${siteConfig.url}/og?title=About+Simkuu&sub=Built+for+modern+connectivity&tag=50K%2B+customers`, width: 1200, height: 630 }],
@@ -29,9 +29,9 @@ const VALUES = [
 
 const STATS = [
   { value: "50K+", label: "Customers" },
-  { value: "4.9/5", label: "Average Rating" },
+  { value: "4", label: "US Networks" },
   { value: "5 min", label: "Or It's Free" },
-  { value: "99%", label: "USA Coverage" },
+  { value: "24/7", label: "Human Support" },
 ];
 
 export default function AboutPage() {
@@ -85,8 +85,8 @@ export default function AboutPage() {
                   transparent, and affordable. No expertise required. No fine print.
                 </p>
                 <p className="text-black/50 leading-relaxed">
-                  By partnering directly with T-Mobile, Verizon, AT&T, and MVNO operators,
-                  we can offer wholesale-grade pricing with a premium consumer experience on top.
+                  We offer eSIMs on the T-Mobile, Verizon and AT&amp;T networks plus a lower-cost MVNO option,
+                  with clear prices, a real US number on every plan and human support on WhatsApp.
                 </p>
               </div>
             </Reveal>

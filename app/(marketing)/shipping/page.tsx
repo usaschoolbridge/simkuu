@@ -86,7 +86,7 @@ export default function ShippingPage() {
             <h2 className="font-display text-2xl font-bold text-black mb-4">2. Delivery Timeframe</h2>
             <div className="grid gap-4">
               {[
-                { label: "Standard Delivery", time: "Within 5 minutes", desc: "99% of orders are delivered within 5 minutes of purchase confirmation." },
+                { label: "Standard Delivery", time: "Within 5 minutes", desc: "Your eSIM QR code is emailed and shown in your dashboard right after payment. If it is not live within 5 minutes, it's free." },
                 { label: "Peak Hours Delay", time: "5–15 minutes", desc: "During high-traffic periods, delivery may take up to 15 minutes. You will receive an email if there is any delay." },
                 { label: "Maximum Wait", time: "30 minutes", desc: "In rare cases (carrier API timeouts, system maintenance), delivery can take up to 30 minutes. If not received within 30 minutes, contact support immediately." },
               ].map(({ label, time, desc }) => (

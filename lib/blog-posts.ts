@@ -183,7 +183,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "esim-activation-guide",
-    title: "How to Activate Your eSIM in Under 2 Minutes",
+    title: "How to Activate Your USA eSIM in Minutes (iPhone & Android)",
     excerpt:
       "Step-by-step activation guide for iPhone, Android, and Samsung Galaxy devices. QR code method and manual entry covered.",
     tag: "Tutorial",
@@ -198,7 +198,7 @@ export const BLOG_POSTS: BlogPost[] = [
       source: "https://unsplash.com/photos/person-holding-smartphone-at-night-lTUyP3RaLpw",
     },
     body: [
-      { type: "p", text: "Once you have bought your Simkuu eSIM, you'll receive an email with your activation QR code. Activation takes about two minutes. Before you start, make sure that:" },
+      { type: "p", text: "Once you have bought your Simkuu eSIM, you'll receive an email with your activation QR code. Most people are online within a few minutes, and if your Simkuu eSIM is not live within 5 minutes, it's free. Before you start, make sure that:" },
       { type: "ul", items: [
         "Your phone supports eSIM and is carrier-unlocked.",
         "You are connected to Wi-Fi (the eSIM profile downloads over the internet).",

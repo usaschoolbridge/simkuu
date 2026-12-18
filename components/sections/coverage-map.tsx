@@ -210,7 +210,7 @@ export function CoverageMap() {
                 <Signal className="w-4 h-4 text-blue-500" />
                 <div>
                   <div className="text-xs text-black/40">Coverage</div>
-                  <div className="text-sm font-bold text-black">99% USA</div>
+                  <div className="text-sm font-bold text-black">All 50 states</div>
                 </div>
               </div>
             </div>
@@ -221,8 +221,8 @@ export function CoverageMap() {
         <div className="grid grid-cols-3 gap-4 mt-8 max-w-lg mx-auto">
           {[
             { label: "States Covered", value: "50" },
-            { label: "Cell Towers", value: "120K+" },
-            { label: "Uptime", value: "99.9%" },
+            { label: "National Networks", value: "3" },
+            { label: "Live in", value: "5 min" },
           ].map((s) => (
             <Reveal key={s.label} variant="fadeUp" className="text-center">
               <div className="text-2xl font-black font-display text-black">{s.value}</div>

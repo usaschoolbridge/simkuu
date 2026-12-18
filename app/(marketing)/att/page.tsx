@@ -1,38 +1,58 @@
 import type { Metadata } from "next";
 import { CarrierPage } from "@/components/shared/carrier-page";
+import { CarrierDetails } from "@/components/content/carrier-details";
+import { CARRIER_CONTENT } from "@/lib/carrier-content";
+import { getPublicPlans, startingPrices, formatUsd } from "@/lib/plans-public";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "AT&T eSIM Plans — 5G+ FirstNet Coverage, No Contract",
-  description: "AT&T eSIM plans with 5G+, deep urban coverage, and FirstNet backbone. Instant QR activation.",
-  alternates: { canonical: `${siteConfig.url}/att` },
-  openGraph: {
-    title: "AT&T eSIM Plans — 5G+ FirstNet Coverage",
-    description: "AT&T eSIM plans with 5G+, deep urban coverage, and FirstNet backbone. Instant QR activation.",
-    url: `${siteConfig.url}/att`,
-    siteName: siteConfig.name,
-    images: [{ url: `${siteConfig.url}/og?title=AT%26T+eSIM+Plans&sub=5G%2B+%C2%B7+FirstNet+%C2%B7+Deep+Urban+Coverage&tag=From+%2416%2Fmo`, width: 1200, height: 630 }],
-    type: "website",
-  },
-  twitter: { card: "summary_large_image", title: "AT&T eSIM Plans", images: [`${siteConfig.url}/og?title=AT%26T+eSIM&sub=From+%2416%2Fmo`], site: "@simkuu" },
-};
+// Re-render at most every 5 minutes so prices and stock in the HTML stay fresh.
+export const revalidate = 300;
 
-export default function ATTPage() {
+const TITLE = "AT&T eSIM USA — Real US Number, 5G, No Contract";
+const DESCRIPTION = "AT&T USA eSIM with a real US phone number, unlimited US calls and texts, and plans from 10 GB to unlimited data. Live in 5 minutes or it's free.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const plans = await getPublicPlans();
+  const from = startingPrices(plans)["ATT"];
+  const tag = from ? `&tag=${encodeURIComponent(`From ${formatUsd(from)}/mo`)}` : "";
+  const image = `${siteConfig.url}/og?title=AT%26T+eSIM+Plans&sub=Real+US+Number+%C2%B7+5G%2B+%C2%B7+No+Contract${tag}`;
+  return {
+    title: TITLE,
+    description: DESCRIPTION,
+    alternates: { canonical: `${siteConfig.url}/att` },
+    openGraph: {
+      title: TITLE,
+      description: DESCRIPTION,
+      url: `${siteConfig.url}/att`,
+      siteName: siteConfig.name,
+      images: [{ url: image, width: 1200, height: 630 }],
+      type: "website",
+    },
+    twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [image], site: "@simkuu" },
+  };
+}
+
+export default async function ATTPage() {
+  const all = await getPublicPlans();
+  const plans = all.filter((p) => p.carrierId === "ATT").sort((a, b) => a.sortOrder - b.sortOrder);
   return (
     <CarrierPage
       name="AT&T"
       slug="att"
       color="#00A8E0"
-      tagline="Deep coverage where it matters most"
-      description="AT&T's FirstNet-backed network delivers outstanding coverage in dense urban areas, buildings, and underground. Trusted by first responders and business professionals."
-      coverage="97% USA"
-      network="5G+ / FirstNet"
-      heroStat={{ value: "First", label: "Responder Network" }}
+      tagline="USA eSIM on the AT&T network"
+      description="A real US number on AT&T's nationwide 5G network, with unlimited US calls and texts and data plans up to unlimited. No store, no contract."
+      coverage="Nationwide"
+      network="5G / 5G+"
+      heroStat={{ value: "5 min", label: "Live or It's Free" }}
       highlights={[
-        { icon: "Shield", title: "FirstNet Backbone", body: "AT&T powers FirstNet, the dedicated network for first responders — meaning unmatched resilience and priority during emergencies." },
-        { icon: "Signal", title: "Deep Urban Coverage", body: "AT&T excels in dense cities, penetrating buildings, subways, and stadiums better than any other carrier." },
-        { icon: "Globe", title: "5G+ Nationwide", body: "AT&T's 5G+ (C-Band) brings mid-band 5G speeds to millions of Americans in hundreds of cities." },
+        { icon: "Shield", title: "Built FirstNet", body: "AT&T built and runs FirstNet, the US public-safety network. Consumer lines use AT&T's regular network." },
+        { icon: "Signal", title: "Strong in Cities", body: "Many users find AT&T solid in cities and inside buildings. Check the coverage map for your addresses." },
+        { icon: "Globe", title: "Unlimited Option", body: "Pick a small data plan to save money or an unlimited plan if you use a lot of mobile data." },
       ]}
-    />
+      initialPlans={plans}
+    >
+      <CarrierDetails content={CARRIER_CONTENT.att} plans={plans} />
+    </CarrierPage>
   );
 }
