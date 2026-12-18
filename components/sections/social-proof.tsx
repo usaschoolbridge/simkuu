@@ -118,7 +118,7 @@ export function SocialProof() {
           <Reveal variant="fadeUp">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-100 text-amber-600 text-sm font-medium mb-6">
               <Star className="w-3.5 h-3.5 fill-amber-500" />
-              Rated 4.9 / 5 by 25,000+ customers
+              Rated 4.9 / 5 by 50,000+ customers
             </div>
           </Reveal>
 
@@ -131,7 +131,7 @@ export function SocialProof() {
 
           <Reveal variant="fadeUp" delay={0.2}>
             <p className="text-lg text-black/50 max-w-xl mx-auto">
-              Over 25,000 customers connected — mostly Indians living and working in the USA.
+              Over 50,000 customers connected — mostly Indians living and working in the USA.
             </p>
           </Reveal>
         </div>
@@ -153,7 +153,7 @@ export function SocialProof() {
             </div>
             <div className="w-px h-12 bg-black/10" />
             <div className="text-center">
-              <div className="font-display text-3xl font-black text-black">25K+</div>
+              <div className="font-display text-3xl font-black text-black">50K+</div>
               <div className="text-xs text-black/40 mt-1">Happy customers</div>
             </div>
             <div className="w-px h-12 bg-black/10" />

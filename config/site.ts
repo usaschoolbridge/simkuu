@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Simkuu",
   tagline: "Premium USA Carrier eSIM Marketplace",
   description:
-    "The most premium USA eSIM marketplace. Get instant access to T-Mobile, Verizon, AT&T, and MVNO eSIMs with no contracts and lightning-fast activation.",
+    "USA eSIM with a real US number on T-Mobile, Verizon, AT&T or MVNO. Live in 5 minutes or it's free. No contract. Trusted by 50,000+ customers.",
   url: "https://simkuu.com",
   ogImage: "/images/og.jpg",
   email: "support@simkuu.com",
@@ -64,7 +64,7 @@ export const siteConfig = {
     { icon: "Signal", label: "5G Ready", description: "Access to America's fastest 5G networks" },
     { icon: "Globe", label: "Hotspot Included", description: "Share your connection with up to 10 devices" },
     { icon: "Headphones", label: "Premium Support", description: "24/7 expert support via chat, email, and phone" },
-    { icon: "Clock", label: "Fast Activation", description: "Be connected in under 2 minutes" },
+    { icon: "Clock", label: "Fast Activation", description: "Live in 5 minutes, or your eSIM is free" },
   ],
   howItWorks: [
     { step: 1, title: "Choose Your Plan", description: "Select a carrier and data plan that fits your needs" },

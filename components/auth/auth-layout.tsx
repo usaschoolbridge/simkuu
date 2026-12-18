@@ -5,7 +5,7 @@ import { motion, type Variants } from "framer-motion";
 import { Wifi, Shield, Zap, Globe } from "lucide-react";
 
 const FEATURES = [
-  { icon: Zap, text: "Instant activation in under 2 minutes" },
+  { icon: Zap, text: "Live in 5 minutes or your eSIM is free" },
   { icon: Shield, text: "256-bit encrypted eSIM delivery" },
   { icon: Globe, text: "Nationwide 5G coverage on T-Mobile & Verizon" },
   { icon: Wifi, text: "No physical SIM. No store visit." },

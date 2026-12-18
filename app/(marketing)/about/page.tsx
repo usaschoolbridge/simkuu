@@ -14,23 +14,23 @@ export const metadata: Metadata = {
     description: "Learn about Simkuu — the premium USA eSIM marketplace built for modern connectivity.",
     url: `${siteConfig.url}/about`,
     siteName: siteConfig.name,
-    images: [{ url: `${siteConfig.url}/og?title=About+Simkuu&sub=Built+for+modern+connectivity&tag=250K%2B+eSIMs+Activated`, width: 1200, height: 630 }],
+    images: [{ url: `${siteConfig.url}/og?title=About+Simkuu&sub=Built+for+modern+connectivity&tag=50K%2B+customers`, width: 1200, height: 630 }],
     type: "website",
   },
   twitter: { card: "summary_large_image", title: "About Simkuu", images: [`${siteConfig.url}/og?title=About+Simkuu&sub=Premium+USA+eSIM+Marketplace`], site: "@simkuu" },
 };
 
 const VALUES = [
-  { icon: Zap, title: "Speed First", body: "We obsess over activation time. Getting you connected in under 2 minutes is our baseline, not our goal." },
+  { icon: Zap, title: "Speed First", body: "We obsess over activation time. Getting you live in 5 minutes is our promise. If we miss it, your eSIM is free." },
   { icon: Shield, title: "No BS Pricing", body: "What you see is what you pay. No activation fees, no hidden charges, no contracts, ever." },
   { icon: Users, title: "Customer Obsessed", body: "Our 24/7 support team consists of real humans who actually use the product they support." },
   { icon: Globe, title: "USA Focused", body: "We only sell USA eSIMs. That focus means we know every nuance of every carrier we offer." },
 ];
 
 const STATS = [
-  { value: "250K+", label: "eSIMs Activated" },
+  { value: "50K+", label: "Customers" },
   { value: "4.9/5", label: "Average Rating" },
-  { value: "< 2min", label: "Avg Activation" },
+  { value: "5 min", label: "Or It's Free" },
   { value: "99%", label: "USA Coverage" },
 ];
 

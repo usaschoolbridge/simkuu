@@ -120,7 +120,7 @@ export function WhyChooseUs() {
         <Reveal variant="fadeUp" delay={0.3} className="text-center mt-14">
           <p className="text-black/40 text-sm">
             Trusted by{" "}
-            <span className="text-black font-semibold">25,000+</span>{" "}
+            <span className="text-black font-semibold">50,000+</span>{" "}
             customers — mostly Indians living &amp; working in the USA
           </p>
         </Reveal>

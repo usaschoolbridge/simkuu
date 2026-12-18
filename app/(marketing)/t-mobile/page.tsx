@@ -4,11 +4,11 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "T-Mobile eSIM Plans — Unlimited 5G, No Contract",
-  description: "Get a T-Mobile eSIM instantly. Unlimited data, 5G, no contracts. Activate in under 2 minutes.",
+  description: "Get a T-Mobile eSIM instantly. Unlimited data, 5G, no contracts. Live in 5 minutes or it's free.",
   alternates: { canonical: `${siteConfig.url}/t-mobile` },
   openGraph: {
     title: "T-Mobile eSIM Plans — Unlimited 5G, No Contract",
-    description: "Get a T-Mobile eSIM instantly. Unlimited data, 5G, no contracts. Activate in under 2 minutes.",
+    description: "Get a T-Mobile eSIM instantly. Unlimited data, 5G, no contracts. Live in 5 minutes or it's free.",
     url: `${siteConfig.url}/t-mobile`,
     siteName: siteConfig.name,
     images: [{ url: `${siteConfig.url}/og?title=T-Mobile+eSIM+Plans&sub=Unlimited+5G+%C2%B7+No+Contract+%C2%B7+Instant+QR&tag=From+%2415%2Fmo`, width: 1200, height: 630 }],
