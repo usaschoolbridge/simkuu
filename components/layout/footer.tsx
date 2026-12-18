@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Wifi, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { Wifi, ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
 // Social icons via simple SVG since lucide v0.400+ renamed these
 function TwitterIcon() {
   return <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.845L1.254 2.25H8.08l4.259 5.633L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>;
@@ -102,6 +102,15 @@ export function Footer() {
               <a href="mailto:support@simkuu.com" className="flex items-center gap-2 text-sm text-black/40 hover:text-black transition-colors">
                 <Mail className="w-3.5 h-3.5 flex-shrink-0" />
                 support@simkuu.com
+              </a>
+              <a
+                href={`https://wa.me/${siteConfig.support.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-black/40 hover:text-black transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                Customer care: {siteConfig.support.whatsappDisplay} (WhatsApp, 24/7)
               </a>
               <div className="flex items-center gap-2 text-sm text-black/40">
                 <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
