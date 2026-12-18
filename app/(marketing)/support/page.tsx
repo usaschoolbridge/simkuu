@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Mail, MessageSquare, Phone, ChevronDown, ExternalLink } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { Mail, MessageSquare, ChevronDown, ExternalLink } from "lucide-react";
 
 const FAQS = [
   {
@@ -72,7 +73,9 @@ export default function SupportPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto mb-16">
           {[
             { icon: Mail, title: "Email Support", body: "support@simkuu.com", sub: "Response within 24 hours", href: "mailto:support@simkuu.com", cta: "Send Email" },
-            { icon: Phone, title: "Phone / WhatsApp", body: "+1 (302) 555-0147", sub: "Mon–Fri, 9 AM – 6 PM EST", href: "tel:+13025550147", cta: "Call Now" },
+            siteConfig.support.whatsapp
+              ? { icon: MessageSquare, title: "WhatsApp", body: "Human support, 24/7", sub: "Fastest way to reach us", href: `https://wa.me/${siteConfig.support.whatsapp}`, cta: "Chat on WhatsApp" }
+              : { icon: MessageSquare, title: "WhatsApp", body: "Human support, 24/7", sub: "Email us and we'll continue on WhatsApp", href: "/contact", cta: "Contact Us" },
             { icon: MessageSquare, title: "Knowledge Base", body: "Browse articles", sub: "Guides, tutorials, and tips", href: "/kb", cta: "Browse KB" },
           ].map(({ icon: Icon, title, body, sub, href, cta }) => (
             <div key={title} className="rounded-2xl border border-black/[0.08] p-6 flex flex-col items-center text-center">

@@ -11,6 +11,15 @@ export const siteConfig = {
     instagram: "https://instagram.com/simkuu",
     linkedin: "https://linkedin.com/company/simkuu",
   },
+  /**
+   * Support contact details shown across the site. Leave whatsapp empty until
+   * there is a real number (digits only, with country code, e.g. "13025550000").
+   */
+  support: {
+    email: "support@simkuu.com",
+    whatsapp: "",
+    hours: "24/7",
+  },
   carriers: [
     {
       id: "tmobile",
