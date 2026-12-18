@@ -6,6 +6,10 @@ import { LANDING_PAGES } from "@/lib/landing-pages";
 
 const BASE = siteConfig.url;
 
+// Date the static pages last changed. Update it when page content changes;
+// a lastmod that changes on every request is ignored by Google.
+const STATIC_LAST_MODIFIED = new Date("2026-12-18");
+
 // Static marketing pages
 const STATIC_PAGES = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
@@ -31,11 +35,9 @@ const STATIC_PAGES = [
 
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const staticEntries: MetadataRoute.Sitemap = STATIC_PAGES.map(({ path, priority, changeFrequency }) => ({
     url: `${BASE}${path}`,
-    lastModified: now,
+    lastModified: STATIC_LAST_MODIFIED,
     changeFrequency,
     priority,
   }));
