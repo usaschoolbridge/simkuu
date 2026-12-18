@@ -21,6 +21,10 @@ interface CarrierPageProps {
   heroStat: { value: string; label: string };
   highlights: { icon: string; title: string; body: string }[];
   slug: string;
+  /** Plans rendered on the server so prices are in the HTML; refreshed client-side. */
+  initialPlans?: ApiPlan[];
+  /** Server-rendered guide, plan table and FAQ shown before the closing CTA. */
+  children?: React.ReactNode;
 }
 
 /** Real plan shape from /api/plans (Prisma serializes Decimal as string). */
@@ -53,10 +57,10 @@ const SLUG_TO_CARRIER: Record<string, string> = {
 
 export function CarrierPage({
   name, color, description, tagline, coverage, network,
-  heroStat, highlights, slug,
+  heroStat, highlights, slug, initialPlans = [], children,
 }: CarrierPageProps) {
-  const [plans, setPlans] = useState<ApiPlan[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [plans, setPlans] = useState<ApiPlan[]>(initialPlans);
+  const [loading, setLoading] = useState(initialPlans.length === 0);
   const { format } = useCurrency();
 
   useEffect(() => {
@@ -66,11 +70,12 @@ export function CarrierPage({
       try {
         const res = await fetch("/api/plans", { cache: "no-store" });
         const data = await res.json();
-        const all: ApiPlan[] = Array.isArray(data) ? data : [];
+        if (!Array.isArray(data)) return;
+        const all: ApiPlan[] = data;
         const mine = carrierId ? all.filter((p) => p.carrierId === carrierId) : all;
         if (active) setPlans(mine.sort((a, b) => a.sortOrder - b.sortOrder));
       } catch {
-        if (active) setPlans([]);
+        // keep server-rendered plans
       } finally {
         if (active) setLoading(false);
       }
@@ -244,6 +249,8 @@ export function CarrierPage({
           )}
         </div>
       </section>
+
+      {children}
 
       {/* ---- CTA Banner ---- */}
       <section className="py-20" style={{ background: `linear-gradient(135deg, ${color}0A, ${color}18)` }}>

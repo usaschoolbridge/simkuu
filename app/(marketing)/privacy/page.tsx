@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/shared/legal-page";
 
 import { siteConfig } from "@/config/site";
-export const metadata: Metadata = { title: "Privacy Policy", description: "Simkuu Privacy Policy — how we collect, use, and protect your personal data.", alternates: { canonical: `${siteConfig.url}/privacy` }, robots: { index: true, follow: true } };
+export const metadata: Metadata = { title: "Privacy Policy", description: "Simkuu Privacy Policy: what personal data we collect when you buy a USA eSIM, how we use and protect it, who we share it with and how to request deletion.", alternates: { canonical: `${siteConfig.url}/privacy` }, robots: { index: true, follow: true } };
 
 export default function PrivacyPage() {
   return (

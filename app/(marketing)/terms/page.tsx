@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/shared/legal-page";
 
 import { siteConfig } from "@/config/site";
-export const metadata: Metadata = { title: "Terms of Service", description: "Simkuu Terms of Service — your agreement with Simkuu.", alternates: { canonical: `${siteConfig.url}/terms` }, robots: { index: true, follow: true } };
+export const metadata: Metadata = { title: "Terms of Service", description: "Simkuu Terms of Service: the rules for buying and using Simkuu USA eSIM plans, including accounts, payments, acceptable use, renewals and liability.", alternates: { canonical: `${siteConfig.url}/terms` }, robots: { index: true, follow: true } };
 
 export default function TermsPage() {
   return (

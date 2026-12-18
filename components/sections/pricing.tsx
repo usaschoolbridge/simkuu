@@ -174,9 +174,11 @@ function PlanCard({
   );
 }
 
-export function PricingSection() {
-  const [plans, setPlans] = useState<ApiPlan[]>([]);
-  const [loading, setLoading] = useState(true);
+export function PricingSection({ initialPlans = [] }: { initialPlans?: ApiPlan[] } = {}) {
+  // Server-rendered plans (when available) put real prices in the HTML; the
+  // browser still refreshes them from /api/plans for live stock.
+  const [plans, setPlans] = useState<ApiPlan[]>(initialPlans);
+  const [loading, setLoading] = useState(initialPlans.length === 0);
   const [interval, setInterval] = useState<Interval>("monthly");
 
   useEffect(() => {
@@ -185,9 +187,9 @@ export function PricingSection() {
       try {
         const res = await fetch("/api/plans", { cache: "no-store" });
         const data = await res.json();
-        if (active) setPlans(Array.isArray(data) ? data : []);
+        if (active && Array.isArray(data)) setPlans(data);
       } catch {
-        if (active) setPlans([]);
+        // keep server-rendered plans
       } finally {
         if (active) setLoading(false);
       }

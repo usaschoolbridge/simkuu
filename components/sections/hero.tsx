@@ -62,7 +62,7 @@ function FloatingDots() {
 
 // ── Feature badges ────────────────────────────────────────────────────────────
 const FEATURES = [
-  { icon: BadgeCheck, label: "No KYC Required",      color: "text-emerald-600", bg: "bg-emerald-50",  border: "border-emerald-100" },
+  { icon: BadgeCheck, label: "Simple Online Signup", color: "text-emerald-600", bg: "bg-emerald-50",  border: "border-emerald-100" },
   { icon: Phone,      label: "Unlimited Calling",    color: "text-blue-600",    bg: "bg-blue-50",     border: "border-blue-100" },
   { icon: MessageSquare, label: "Unlimited SMS",     color: "text-purple-600",  bg: "bg-purple-50",   border: "border-purple-100" },
   { icon: CheckCircle, label: "Receive OTPs",        color: "text-cyan-600",    bg: "bg-cyan-50",     border: "border-cyan-100" },
@@ -121,9 +121,9 @@ function AnimatedStat({ target, suffix }: { target: string; suffix: string }) {
 // ── Phone mockup ──────────────────────────────────────────────────────────────
 function PhoneMockup() {
   const msgs = [
-    { from: "Google",           text: "Your verification code is 847291. Valid for 10 min.", time: "9:41" },
-    { from: "Apple",            text: "Your Apple ID code is: 519384. Don't share it.",       time: "9:43" },
-    { from: "Bank of America",  text: "One-time passcode: 723948. Do not share.",             time: "9:45" },
+    { from: "Messaging app",    text: "Your verification code is 847291. Valid for 10 min.", time: "9:41" },
+    { from: "Shopping app",     text: "Your login code is 519384. Don't share it.",          time: "9:43" },
+    { from: "Your bank",        text: "One-time passcode: 723948. Do not share.",             time: "9:45" },
   ];
 
   return (
@@ -266,7 +266,7 @@ export function HeroSection() {
               >
                 <span>Real USA Numbers</span>
                 <span className="text-black/20">•</span>
-                <span>No KYC Required</span>
+                <span>Live in 5 Minutes</span>
                 <span className="text-black/20">•</span>
                 <span>Unlimited Calling &amp; SMS</span>
               </motion.p>
@@ -374,9 +374,9 @@ export function HeroSection() {
             >
               {[
                 { value: "50000+", label: "Customers",          suffix: "" },
-                { value: "99.8",   label: "Activation Success", suffix: "%" },
+                { value: "4",      label: "US Networks",        suffix: "" },
                 { value: "5",      label: "To Go Live",         suffix: "min" },
-                { value: "4.9",    label: "Customer Rating",    suffix: "/5" },
+                { value: "24",     label: "Human Support",      suffix: "/7" },
               ].map((s) => (
                 <motion.div key={s.label} variants={fadeUp} className="flex items-baseline gap-1.5">
                   <AnimatedStat target={s.value} suffix={s.suffix} />

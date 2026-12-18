@@ -13,6 +13,10 @@ import { StickyCTA } from "@/components/sections/sticky-cta";
 import { LazyCoverageMap, LazyFAQ } from "@/components/lazy";
 import { JsonLd, faqSchema } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
+import { getPublicPlans, startingPrices } from "@/lib/plans-public";
+
+// Re-render at most every 5 minutes so real prices are in the HTML.
+export const revalidate = 300;
 
 const HOME_FAQS = [
   { question: "What is an eSIM and how does it work?", answer: "An eSIM (embedded SIM) is a digital SIM card built into your phone. Instead of inserting a physical SIM card, you scan a QR code in your phone's settings to activate service. It works exactly like a regular SIM — calls, texts, and data all included." },
@@ -54,7 +58,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const plans = await getPublicPlans();
   return (
     <>
       <JsonLd data={faqSchema(HOME_FAQS)} />
@@ -62,8 +67,8 @@ export default function HomePage() {
       <TrustBar />
       <WhyChooseUs />
       <UsedFor />
-      <CarrierCards />
-      <PricingSection />
+      <CarrierCards startingPrices={startingPrices(plans)} />
+      <PricingSection initialPlans={plans} />
       <HowItWorks />
       <SocialProof />
       <LazyCoverageMap />

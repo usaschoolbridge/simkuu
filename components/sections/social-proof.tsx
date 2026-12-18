@@ -118,7 +118,7 @@ export function SocialProof() {
           <Reveal variant="fadeUp">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-100 text-amber-600 text-sm font-medium mb-6">
               <Star className="w-3.5 h-3.5 fill-amber-500" />
-              Rated 4.9 / 5 by 50,000+ customers
+              Trusted by 50,000+ customers
             </div>
           </Reveal>
 
@@ -147,9 +147,8 @@ export function SocialProof() {
         <Reveal variant="fadeUp" delay={0.3} className="flex justify-center mt-12">
           <div className="flex items-center gap-6 px-8 py-4 rounded-2xl glass border border-black/[0.06] shadow-lg">
             <div className="text-center">
-              <div className="font-display text-3xl font-black text-black">4.9</div>
-              <StarRating count={5} />
-              <div className="text-xs text-black/40 mt-1">Average rating</div>
+              <div className="font-display text-3xl font-black text-black">5 min</div>
+              <div className="text-xs text-black/40 mt-1">Live or it&apos;s free</div>
             </div>
             <div className="w-px h-12 bg-black/10" />
             <div className="text-center">
@@ -158,8 +157,8 @@ export function SocialProof() {
             </div>
             <div className="w-px h-12 bg-black/10" />
             <div className="text-center">
-              <div className="font-display text-3xl font-black text-black">99.8%</div>
-              <div className="text-xs text-black/40 mt-1">Activation success</div>
+              <div className="font-display text-3xl font-black text-black">24/7</div>
+              <div className="text-xs text-black/40 mt-1">Human support</div>
             </div>
           </div>
         </Reveal>

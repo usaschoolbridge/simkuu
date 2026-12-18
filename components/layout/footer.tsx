@@ -84,9 +84,9 @@ export function Footer() {
 
       {/* Main Footer */}
       <div className="container-xl py-16">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-10">
           {/* Brand */}
-          <div className="col-span-2 md:col-span-1">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
               <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-md shadow-blue-500/20">
                 <Wifi className="w-4 h-4 text-white" />
@@ -133,6 +133,7 @@ export function Footer() {
           {/* Links */}
           {[
             { title: "Product", links: siteConfig.footer.product },
+            { title: "Guides", links: siteConfig.footer.guides },
             { title: "Company", links: siteConfig.footer.company },
             { title: "Support", links: siteConfig.footer.support },
             { title: "Legal", links: siteConfig.footer.legal },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/shared/legal-page";
 
 import { siteConfig } from "@/config/site";
-export const metadata: Metadata = { title: "Refund Policy", description: "Simkuu Refund Policy — clear, fair, and no-questions-asked within 24 hours.", alternates: { canonical: `${siteConfig.url}/refund` }, robots: { index: true, follow: true } };
+export const metadata: Metadata = { title: "Refund Policy", description: "Simkuu Refund Policy: full refund within 24 hours if your eSIM is not activated, refund or free replacement for technical errors, and live in 5 minutes or it's free.", alternates: { canonical: `${siteConfig.url}/refund` }, robots: { index: true, follow: true } };
 
 export default function RefundPage() {
   return (

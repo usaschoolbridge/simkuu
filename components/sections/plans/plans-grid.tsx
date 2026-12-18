@@ -19,12 +19,12 @@ type DbPlan = {
   carrierId: string;
   carrier: { id: string; name: string; color: string };
   data: string;
-  price: number;
-  originalPrice: number | null;
+  price: number | string;
+  originalPrice: number | string | null;
   fiveG: boolean;
   hotspot: boolean;
   badge: string | null;
-  isActive: boolean;
+  isActive?: boolean;
   sortOrder: number;
   inventoryCount?: number;
   inStock?: boolean;
@@ -153,9 +153,10 @@ function PlanCard({ plan, format }: { plan: DbPlan; format: (p: number) => strin
   );
 }
 
-export function PlansGrid() {
-  const [plans, setPlans] = useState<DbPlan[]>([]);
-  const [loading, setLoading] = useState(true);
+export function PlansGrid({ initialPlans = [] }: { initialPlans?: DbPlan[] } = {}) {
+  // Server-rendered plans put real prices in the HTML; refreshed from /api/plans.
+  const [plans, setPlans] = useState<DbPlan[]>(initialPlans);
+  const [loading, setLoading] = useState(initialPlans.length === 0);
   const [carrier, setCarrier] = useState<CarrierFilter>("all");
   const [data, setData] = useState<DataFilter>("all");
   const [sort, setSort] = useState<SortBy>("popular");
@@ -164,7 +165,7 @@ export function PlansGrid() {
   useEffect(() => {
     fetch("/api/plans")
       .then(r => r.json())
-      .then(data => { setPlans(Array.isArray(data) ? data : []); setLoading(false); })
+      .then(data => { if (Array.isArray(data)) setPlans(data); setLoading(false); })
       .catch(() => setLoading(false));
   }, []);
 

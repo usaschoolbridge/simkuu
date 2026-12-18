@@ -11,20 +11,21 @@ import { siteConfig } from "@/config/site";
 import { useCurrency } from "@/contexts/currency";
 
 const CARRIER_FEATURES: Record<string, string[]> = {
-  tmobile: ["Largest 5G network", "99% nationwide coverage", "Unlimited hotspot", "HD streaming"],
-  verizon: ["Most reliable network", "Ultra Wideband 5G", "Premium data priority", "99.9% uptime"],
-  att: ["FirstNet backbone", "Deep urban coverage", "WiFi calling", "International roaming"],
-  mvno: ["T-Mobile network", "Lowest prices", "No contracts", "Same 5G speeds"],
+  tmobile: ["Nationwide 5G network", "Real US number", "Unlimited US calls & texts", "No contract"],
+  verizon: ["Broad rural coverage", "5G Ultra Wideband in many cities", "Large data plans", "No contract"],
+  att: ["Nationwide 5G and 5G+", "Plans up to unlimited data", "Unlimited US calls & texts", "No contract"],
+  mvno: ["Runs on T-Mobile towers", "Lowest monthly price", "Unlimited US calls & texts", "No contract"],
 };
 
-const CARRIER_STARTING_PRICES = [15, 20, 18, 12];
+/** siteConfig carrier id → DB CarrierId */
+const CONFIG_TO_DB: Record<string, string> = { tmobile: "TMOBILE", verizon: "VERIZON", att: "ATT", mvno: "MVNO" };
 
 function CarrierCard({
   carrier,
-  index,
+  startingPrice,
 }: {
   carrier: (typeof siteConfig.carriers)[number];
-  index: number;
+  startingPrice?: number;
 }) {
   const features = CARRIER_FEATURES[carrier.id] ?? [];
   const { format } = useCurrency();
@@ -89,13 +90,17 @@ function CarrierCard({
             </ul>
 
             {/* Pricing teaser */}
-            <div className="flex items-baseline gap-1 mb-6">
-              <span className="text-2xl font-black font-display text-black">
-                {format(CARRIER_STARTING_PRICES[index])}
-              </span>
-              <span className="text-black/40 text-sm">/mo</span>
-              <span className="ml-2 text-xs text-black/30">starting at</span>
-            </div>
+            {startingPrice != null ? (
+              <div className="flex items-baseline gap-1 mb-6">
+                <span className="text-xs text-black/30 mr-1">From</span>
+                <span className="text-2xl font-black font-display text-black">
+                  {format(startingPrice)}
+                </span>
+                <span className="text-black/40 text-sm">/mo</span>
+              </div>
+            ) : (
+              <div className="mb-6 text-sm text-black/40">See current prices</div>
+            )}
 
             {/* CTA */}
             <Link href={`/${carrier.slug}`}>
@@ -125,7 +130,8 @@ function CarrierCard({
   );
 }
 
-export function CarrierCards() {
+/** startingPrices: lowest monthly price per DB carrier id, computed on the server from real plans. */
+export function CarrierCards({ startingPrices = {} }: { startingPrices?: Record<string, number> } = {}) {
   return (
     <section className="section-padding bg-[#FAFAFA] relative overflow-hidden">
       <div className="container-xl">
@@ -152,8 +158,8 @@ export function CarrierCards() {
 
         {/* Cards */}
         <StaggerReveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {siteConfig.carriers.map((carrier, i) => (
-            <CarrierCard key={carrier.id} carrier={carrier} index={i} />
+          {siteConfig.carriers.map((carrier) => (
+            <CarrierCard key={carrier.id} carrier={carrier} startingPrice={startingPrices[CONFIG_TO_DB[carrier.id]]} />
           ))}
         </StaggerReveal>
       </div>
