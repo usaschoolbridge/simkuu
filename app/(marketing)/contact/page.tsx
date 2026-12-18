@@ -1,29 +1,38 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/shared/contact-form";
 import { Reveal } from "@/components/motion/reveal";
-import { Mail, MessageSquare, Clock, Phone, MapPin } from "lucide-react";
+import { Mail, MessageSquare, Clock, MapPin } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact Us — Support & Business Enquiries",
-  description: "Get in touch with Simkuu support. Email, phone, WhatsApp, or fill in our contact form. Response within 24 hours.",
+  description: "Contact Simkuu: real human support 24/7 on WhatsApp and email for your USA eSIM. Help with activation, billing, refunds and business enquiries.",
   alternates: { canonical: `${siteConfig.url}/contact` },
   openGraph: {
     title: "Contact Simkuu — Support & Business Enquiries",
-    description: "Get in touch with Simkuu support. Email, phone, WhatsApp, or fill in our contact form.",
+    description: "Real human support 24/7 on WhatsApp and email for your USA eSIM.",
     url: `${siteConfig.url}/contact`,
     siteName: siteConfig.name,
-    images: [{ url: `${siteConfig.url}/og?title=Contact+Us&sub=Email+%C2%B7+Phone+%C2%B7+WhatsApp&tag=24hr+Response`, width: 1200, height: 630 }],
+    images: [{ url: `${siteConfig.url}/og?title=Contact+Us&sub=Email+%C2%B7+WhatsApp&tag=24%2F7+Human+Support`, width: 1200, height: 630 }],
     type: "website",
   },
   twitter: { card: "summary_large_image", title: "Contact Simkuu", images: [`${siteConfig.url}/og?title=Contact+Us&sub=Support+%26+Business+Enquiries`], site: "@simkuu" },
 };
 
+const { whatsapp } = siteConfig.support;
+
 const CHANNELS = [
-  { icon: Mail, title: "Email Support", body: "support@simkuu.com", sub: "Response within 24 hours", cta: "Send Email", href: "mailto:support@simkuu.com" },
-  { icon: Phone, title: "Phone / WhatsApp", body: "+1 (302) 555-0147", sub: "Mon–Fri, 9 AM – 6 PM EST", cta: "Call Now", href: "tel:+13025550147" },
-  { icon: Clock, title: "Support Hours", body: "Mon–Fri, 9 AM – 6 PM EST", sub: "Avg response under 2 hours", cta: null, href: null },
+  { icon: Mail, title: "Email Support", body: siteConfig.support.email, sub: "Answered by our human support team", cta: "Send Email", href: `mailto:${siteConfig.support.email}` },
+  {
+    icon: MessageSquare,
+    title: "WhatsApp",
+    body: "Human support, 24/7",
+    sub: whatsapp ? "Fastest way to reach us" : "Email us and we'll continue on WhatsApp",
+    cta: whatsapp ? "Chat on WhatsApp" : null,
+    href: whatsapp ? `https://wa.me/${whatsapp}` : null,
+  },
+  { icon: Clock, title: "Support Hours", body: "24/7, every day", sub: "Real people, no chatbots", cta: null, href: null },
 ];
 
 export default function ContactPage() {

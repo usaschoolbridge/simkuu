@@ -154,7 +154,7 @@ export default function ShippingPage() {
               <li>Check your spam/junk folder for emails from noreply@simkuu.com</li>
               <li>Log in to your Simkuu account at simkuu.com/dashboard to download your QR code directly</li>
               <li>Contact us at support@simkuu.com with your Order ID</li>
-              <li>WhatsApp/call us at +1 (302) 555-0147 for immediate assistance</li>
+              <li>Message our human support team on WhatsApp, available 24/7</li>
             </ol>
           </section>
 
@@ -162,8 +162,8 @@ export default function ShippingPage() {
             <h2 className="font-display text-2xl font-bold text-black mb-4">7. Contact Us</h2>
             <div className="bg-[#FAFAFA] rounded-2xl border border-black/[0.06] p-6 space-y-3 text-sm text-black/60">
               <div><strong className="text-black">Email:</strong> support@simkuu.com</div>
-              <div><strong className="text-black">Phone / WhatsApp:</strong> +1 (302) 555-0147</div>
-              <div><strong className="text-black">Hours:</strong> Monday–Friday, 9 AM – 6 PM EST</div>
+              <div><strong className="text-black">WhatsApp:</strong> human support team</div>
+              <div><strong className="text-black">Hours:</strong> 24/7, every day</div>
               <div><strong className="text-black">Address:</strong> Simkuu Inc., 2093 Philadelphia Pike, Suite 1234, Claymont, DE 19703, United States</div>
             </div>
           </section>
