@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 // Re-render at most every 5 minutes so prices and stock in the HTML stay fresh.
 export const revalidate = 300;
 
-const TITLE = "AT&T eSIM USA — Real US Number, 5G, No Contract";
+const TITLE = "AT&T eSIM USA — Prepaid, Unlimited Option, No Contract";
 const DESCRIPTION = "AT&T USA eSIM with a real US phone number, unlimited US calls and texts, and plans from 10 GB to unlimited data. Live in 5 minutes or it's free.";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,7 +40,7 @@ export default async function ATTPage() {
       name="AT&T"
       slug="att"
       color="#00A8E0"
-      tagline="USA eSIM on the AT&T network"
+      tagline="AT&T prepaid eSIM"
       description="A real US number on AT&T's nationwide 5G network, with unlimited US calls and texts and data plans up to unlimited. No store, no contract."
       coverage="Nationwide"
       network="5G / 5G+"

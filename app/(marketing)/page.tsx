@@ -11,7 +11,9 @@ import { LiveActivity } from "@/components/sections/live-activity";
 import { StickyCTA } from "@/components/sections/sticky-cta";
 // Below-the-fold heavy components loaded lazily
 import { LazyCoverageMap, LazyFAQ } from "@/components/lazy";
+import Link from "next/link";
 import { JsonLd, faqSchema } from "@/components/seo/json-ld";
+import { FaqList } from "@/components/content/prose";
 import { siteConfig } from "@/config/site";
 import { getPublicPlans, startingPrices } from "@/lib/plans-public";
 
@@ -27,8 +29,16 @@ const HOME_FAQS = [
   { question: "How do I activate my eSIM?", answer: "Open your phone's Settings → Cellular/Mobile Data → Add Plan → Scan QR Code. Point your camera at the QR code we emailed you. Your eSIM is live within 5 minutes, or it's free. Our support team is available 24/7 if you need help." },
 ];
 
+/** Keyword-focused questions, rendered on the server so answers are in the HTML. */
+const KEYWORD_FAQS = [
+  { question: "Which is the best eSIM for the USA?", answer: "It depends on why you need it. For a short trip where you only need data, a travel eSIM can work. If you need a real US phone number for OTP codes, banking, rent or work, choose a USA eSIM with a carrier number, like Simkuu on T-Mobile, Verizon, AT&T or an MVNO. See our full comparison of the best eSIMs for the USA." },
+  { question: "Does a USA eSIM give me a US phone number?", answer: "Many travel eSIMs are data-only. Every Simkuu USA eSIM includes a real US mobile number with unlimited calls and texts inside the USA, so you can receive calls, SMS and verification codes." },
+  { question: "Is there a prepaid USA eSIM with unlimited talk and text?", answer: "Yes. All Simkuu plans are prepaid and month to month, with unlimited US calls and texts. Data ranges from small plans to unlimited." },
+  { question: "Can I receive inbound calls and SMS on a Simkuu number?", answer: "Yes. Your Simkuu number receives incoming calls and texts like any US mobile number, including SMS verification codes from US banks and apps." },
+];
+
 export const metadata: Metadata = {
-  title: { absolute: "USA eSIM Plans — T-Mobile, Verizon & AT&T, No Contract | Simkuu" },
+  title: { absolute: "USA eSIM with a Real US Number — Live in 5 Min or Free | Simkuu" },
   description: siteConfig.description,
   alternates: {
     canonical: siteConfig.url,
@@ -62,7 +72,7 @@ export default async function HomePage() {
   const plans = await getPublicPlans();
   return (
     <>
-      <JsonLd data={faqSchema(HOME_FAQS)} />
+      <JsonLd data={faqSchema([...HOME_FAQS, ...KEYWORD_FAQS])} />
       <HeroSection />
       <TrustBar />
       <WhyChooseUs />
@@ -72,6 +82,19 @@ export default async function HomePage() {
       <HowItWorks />
       <SocialProof />
       <LazyCoverageMap />
+      <section className="py-16 bg-white">
+        <div className="container-xl max-w-3xl">
+          <h2 className="font-display text-3xl md:text-4xl font-black text-black mb-4">Prepaid USA eSIM plans with a real US number</h2>
+          <p className="text-black/60 leading-relaxed mb-8">
+            Simkuu is a prepaid USA eSIM with a real phone number on T-Mobile, Verizon, AT&amp;T or a low-cost MVNO.
+            Every plan has unlimited US talk and text, inbound calls and SMS verification codes, and is live in 5 minutes or it&apos;s free.
+            Compare the <Link href="/best-esim-for-usa" className="text-blue-600 underline">best eSIMs for the USA</Link>,
+            find the <Link href="/cheapest-esim-usa" className="text-blue-600 underline">cheapest USA eSIM</Link>,
+            or get a <Link href="/us-phone-number-esim" className="text-blue-600 underline">US phone number</Link>.
+          </p>
+          <FaqList faqs={KEYWORD_FAQS} />
+        </div>
+      </section>
       <LazyFAQ />
       <LiveActivity />
       <StickyCTA />

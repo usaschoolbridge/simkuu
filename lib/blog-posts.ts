@@ -42,6 +42,47 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-get-a-us-phone-number-from-india",
+    title: "How to Get a US Phone Number From India (Real, Not Virtual)",
+    excerpt:
+      "Step by step: get a real US mobile number from India with an eSIM, use it for WhatsApp and OTP codes, and keep your Indian SIM for bank messages.",
+    tag: "Guide",
+    readTime: 6,
+    date: "December 18, 2026",
+    isoDate: "2026-12-18",
+    featured: false,
+    image: {
+      src: "/images/blog/us-number-from-india.jpg",
+      alt: "Hand holding a phone with a glowing eSIM hologram and the text +91 to +1, US number from India",
+      // Original artwork: Simkuu hologram overlay on an Unsplash photo (free for commercial use)
+      source: "https://unsplash.com/photos/person-holding-white-iphone-5-c-roJv_dmHKVA",
+    },
+    body: [
+      { type: "p", text: "Whether you're about to fly for a job, a degree or a family visit, a US phone number is one of the first things American services ask for. The good news: you can get a real US mobile number while you're still in India, on the phone you already own." },
+      { type: "h2", text: "Real US number vs virtual number" },
+      { type: "p", text: "Apps that offer free or cheap US numbers usually give you a virtual (VoIP) number. Many US banks, payment apps and sign-up forms refuse those numbers or never deliver the OTP. A US eSIM gives you a real carrier number on T-Mobile, Verizon, AT&T or an MVNO, which works like any number bought in a US store." },
+      { type: "h2", text: "How to get a US phone number from India in 5 steps" },
+      { type: "ol", items: [
+        "Check that your phone supports eSIM: dial *#06# and look for an EID.",
+        "Choose a Simkuu plan and network on our website and pay online. No SSN or US address needed.",
+        "Receive your QR code by email and scan it on Wi-Fi: Settings → Cellular → Add eSIM on iPhone, or Settings → SIMs on Android.",
+        "Label the new line US and keep your Indian SIM switched on for bank SMS.",
+        "Your eSIM is live in 5 minutes or it's free. The US line connects to the US network once you land.",
+      ] },
+      { type: "h2", text: "Using your US number for WhatsApp and OTPs" },
+      { type: "p", text: "You can keep WhatsApp on your Indian number or move it to your new +1 number with WhatsApp's Change number feature. Most US services send OTP codes by SMS, and those arrive on the US line once it's connected in the USA." },
+      { type: "h2", text: "Do you need to be in the USA?" },
+      { type: "p", text: "You can buy and install the eSIM from India, so you land with your number ready. Calls, texts and data on the US network start once you're in the USA, and apps like WhatsApp work over Wi-Fi from anywhere." },
+      { type: "h2", text: "Which plan should you choose?" },
+      { type: "ul", items: [
+        "Students on campus Wi-Fi: a small data plan keeps costs low.",
+        "H-1B and working professionals: 15 GB or more on the network strongest near your office.",
+        "Short family visits: the lowest-cost plan for one month is usually enough.",
+      ] },
+      { type: "p", text: "See our full guides on getting a real US phone number and the USA SIM card for Indians, or message our human support team on WhatsApp 24/7." },
+    ],
+  },
+  {
     slug: "usa-esim-activation-5-minutes",
     title: "Get a Real USA Number in 5 Minutes — or Your eSIM Is Free",
     excerpt:
@@ -239,7 +280,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "best-esim-plans-2026",
-    title: "Best USA eSIM Plans in 2026",
+    title: "USA eSIM Plans Compared: Data, Network and Price (2026)",
     excerpt:
       "How to choose the best value USA eSIM plan by network, data, price, and how you'll actually use it.",
     tag: "Review",

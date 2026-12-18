@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 // Re-render at most every 5 minutes so prices and stock in the HTML stay fresh.
 export const revalidate = 300;
 
-const TITLE = "Verizon eSIM USA — Real US Number, 5G, No Contract";
+const TITLE = "Verizon eSIM USA — Prepaid, Real Number, No Contract";
 const DESCRIPTION = "Verizon USA eSIM with a real US phone number, unlimited US calls and texts, and 25 GB to 100 GB data plans. Live in 5 minutes or it's free.";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,7 +40,7 @@ export default async function VerizonPage() {
       name="Verizon"
       slug="verizon"
       color="#CD040B"
-      tagline="USA eSIM on the Verizon network"
+      tagline="Verizon prepaid eSIM"
       description="A real US number on Verizon's nationwide network, known for broad coverage including many rural areas. Unlimited US calls and texts, no contract."
       coverage="Nationwide"
       network="5G UW + 4G LTE"
