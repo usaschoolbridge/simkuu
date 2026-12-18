@@ -338,7 +338,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       "Staying a month or longer, or need OTP codes? Choose an eSIM with a real US number, not a data-only travel eSIM.",
       "Pick the network with the best signal where you'll live: T-Mobile in most cities, Verizon for broad and rural coverage, AT&T for nationwide 5G.",
       "Every Simkuu plan includes a real US number with unlimited US talk and text, no contract and no SSN.",
-      "Mostly on Wi-Fi? The MVNO plan on T-Mobile's network is the lowest-cost way to keep a US number.",
+      "Mostly on Wi-Fi? A small data plan is the lowest-cost way to keep a US number.",
       "Live in 5 minutes or it's free, with 24/7 human support on WhatsApp.",
     ],
     body: [
@@ -386,7 +386,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
     intro:
       "The cheapest eSIM for the USA is the one that covers what you actually use. If you're on Wi-Fi most of the day, a small plan keeps a real US number active for calls, texts and OTP codes at the lowest monthly price.",
     quickAnswer: [
-      "The lowest-cost Simkuu plans are usually MVNO plans on T-Mobile's network, shown first in the price table below.",
+      "The lowest-cost Simkuu plans are the smaller data plans, shown first in the price table below with their current stock.",
       "Every plan, even the cheapest, includes a real US number with unlimited US talk and text.",
       "No activation fee, no contract and no hidden charges.",
       "Mostly on Wi-Fi at home, campus or work? A small data plan is enough.",
@@ -394,7 +394,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
     body: [
       { type: "h2", text: "Cheap prepaid eSIM USA: how to pay less" },
       { type: "ul", items: [
-        "Choose an MVNO plan: same T-Mobile towers, lower price.",
+        "Compare networks at the same data size: prices differ by carrier.",
         "Buy only the data you need. Many people use 5 to 15 GB a month with Wi-Fi at home.",
         "Use Wi-Fi calling where your plan supports it, so weak indoor signal doesn't push you to a bigger plan.",
         "Avoid roaming on your home SIM in the USA: it usually costs far more than a local eSIM.",
@@ -405,7 +405,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       { type: "p", text: "Pick a bigger or unlimited data plan if you stream video, use your phone as a hotspot, or travel outside cities where you can't rely on Wi-Fi. Compare all plans on the pricing page." },
     ],
     faqs: [
-      { question: "What is the cheapest eSIM for the USA?", answer: "On Simkuu, MVNO plans on T-Mobile's network are usually the cheapest. The table on this page lists every current plan with its monthly price, lowest first." },
+      { question: "What is the cheapest eSIM for the USA?", answer: "On Simkuu, the cheapest plans are the smaller data plans. The table on this page lists every current plan with its monthly price and stock, lowest price first." },
       { question: "Does the cheapest plan include a US number?", answer: "Yes. Every Simkuu plan includes a real US mobile number with unlimited calls and texts inside the USA." },
       { question: "Are there activation fees?", answer: "No. There is no activation fee and no contract. You pay the monthly price shown at checkout." },
       { question: "Can I upgrade later?", answer: "Yes. Plans are month to month, so you can move to a bigger plan when you need more data." },
@@ -495,7 +495,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
       { question: "Can I get a US number before my H-1B travel?", answer: "Yes. Buy and install the eSIM before you fly. Your US number is assigned at activation, and the line connects to the US network when you arrive." },
       { question: "Do I need an SSN?", answer: "No. Simkuu doesn't ask for an SSN or credit check. You buy online with an email address and a payment method." },
       { question: "Can I choose an area code near my office?", answer: "On request. Tell us the area code you'd like in your order notes or on WhatsApp and we'll try to match it based on availability." },
-      { question: "Can I keep the same number long term?", answer: "Yes. Keep renewing your plan each month and the number stays yours." },
+      { question: "Can I keep the same number long term?", answer: "Your number stays active while you keep renewing your plan each month. Ask our support team on WhatsApp if you plan to keep it for a long time." },
     ],
     related: [
       { label: "USA SIM card for Indians", href: "/usa-esim-for-indians" },

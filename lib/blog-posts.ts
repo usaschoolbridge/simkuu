@@ -75,7 +75,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "p", text: "You can buy and install the eSIM from India, so you land with your number ready. Calls, texts and data on the US network start once you're in the USA, and apps like WhatsApp work over Wi-Fi from anywhere." },
       { type: "h2", text: "Which plan should you choose?" },
       { type: "ul", items: [
-        "Students on campus Wi-Fi: a small data plan or the MVNO plan keeps costs low.",
+        "Students on campus Wi-Fi: a small data plan keeps costs low.",
         "H-1B and working professionals: 15 GB or more on the network strongest near your office.",
         "Short family visits: the lowest-cost plan for one month is usually enough.",
       ] },
@@ -280,7 +280,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "best-esim-plans-2026",
-    title: "Best USA eSIM Plans in 2026",
+    title: "USA eSIM Plans Compared: Data, Network and Price (2026)",
     excerpt:
       "How to choose the best value USA eSIM plan by network, data, price, and how you'll actually use it.",
     tag: "Review",
