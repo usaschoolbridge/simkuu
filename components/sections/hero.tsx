@@ -90,7 +90,8 @@ const CARRIERS = [
 
 // ── Animated stat counter ─────────────────────────────────────────────────────
 function AnimatedStat({ target, suffix }: { target: string; suffix: string }) {
-  const [display, setDisplay] = useState("0");
+  // Start with the real value so the server-rendered HTML (what crawlers see) is never "0"
+  const [display, setDisplay] = useState(target);
 
   useEffect(() => {
     const raw = target.replace(/[^0-9.]/g, "");
@@ -243,7 +244,7 @@ export function HeroSection() {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-sm font-semibold mb-7"
               >
                 <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-                USA&apos;s Most Trusted eSIM Provider
+                Live in 5 Minutes — or Your eSIM Is Free
               </motion.div>
 
               {/* Main heading */}
@@ -372,9 +373,9 @@ export function HeroSection() {
               className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 mt-10"
             >
               {[
-                { value: "25000+", label: "Numbers Activated", suffix: "" },
+                { value: "50000+", label: "Customers",          suffix: "" },
                 { value: "99.8",   label: "Activation Success", suffix: "%" },
-                { value: "2",      label: "Avg Activation",     suffix: "min" },
+                { value: "5",      label: "To Go Live",         suffix: "min" },
                 { value: "4.9",    label: "Customer Rating",    suffix: "/5" },
               ].map((s) => (
                 <motion.div key={s.label} variants={fadeUp} className="flex items-baseline gap-1.5">

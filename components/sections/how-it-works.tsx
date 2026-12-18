@@ -34,7 +34,7 @@ const STEPS = [
     icon: QrCode,
     step: "04",
     title: "Scan & Activate",
-    description: "Scan the QR code in your phone settings. You're live in under 2 minutes.",
+    description: "Scan the QR code in your phone settings. You're live in 5 minutes, or it's free.",
     color: "#10B981",
     light: "rgba(16,185,129,0.1)",
   },
@@ -136,7 +136,7 @@ export function HowItWorks() {
           </Reveal>
           <Reveal variant="fadeUp" delay={0.2}>
             <p className="text-black/50 text-lg max-w-lg mx-auto">
-              From purchase to connected — in under 2 minutes. No physical SIM. No store visit.
+              From purchase to connected — in 5 minutes, or your eSIM is free. No physical SIM. No store visit.
             </p>
           </Reveal>
         </div>
@@ -158,8 +158,8 @@ export function HowItWorks() {
               <Zap className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div className="text-xs text-black/40 uppercase tracking-wider">Average activation</div>
-              <div className="font-display text-xl font-black text-black">Under 2 minutes</div>
+              <div className="text-xs text-black/40 uppercase tracking-wider">Activation guarantee</div>
+              <div className="font-display text-xl font-black text-black">5 minutes or free</div>
             </div>
           </div>
         </Reveal>

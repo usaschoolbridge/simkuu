@@ -20,7 +20,7 @@ const HOME_FAQS = [
   { question: "How quickly will I receive my eSIM after purchase?", answer: "Instantly. Your eSIM QR code is delivered to your email address within seconds of completing your purchase. You can activate it immediately — no waiting, no shipping." },
   { question: "Are there any contracts or cancellation fees?", answer: "None at all. Every Simkuu plan is month-to-month with zero contracts. You can cancel, pause, or switch plans at any time — no cancellation fees, no commitments." },
   { question: "What payment methods do you accept?", answer: "We accept Stripe (all major credit/debit cards), PayPal, Apple Pay, Google Pay, and cryptocurrency including Bitcoin, Ethereum, USDT (ERC20 & TRC20), and USDC." },
-  { question: "How do I activate my eSIM?", answer: "Open your phone's Settings → Cellular/Mobile Data → Add Plan → Scan QR Code. Point your camera at the QR code we emailed you. Your eSIM activates within 2 minutes. Our support team is available 24/7 if you need help." },
+  { question: "How do I activate my eSIM?", answer: "Open your phone's Settings → Cellular/Mobile Data → Add Plan → Scan QR Code. Point your camera at the QR code we emailed you. Your eSIM is live within 5 minutes, or it's free. Our support team is available 24/7 if you need help." },
 ];
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: `${siteConfig.url}/og?title=USA+eSIM+Provider&sub=T-Mobile+%C2%B7+Verizon+%C2%B7+AT%26T+%C2%B7+MVNO&tag=25K%2B+eSIMs+Activated`,
+        url: `${siteConfig.url}/og?title=USA+eSIM+Provider&sub=T-Mobile+%C2%B7+Verizon+%C2%B7+AT%26T+%C2%B7+MVNO&tag=Live+in+5+min+%C2%B7+50K%2B+customers`,
         width: 1200,
         height: 630,
         alt: `${siteConfig.name} — Premium USA eSIM Plans`,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: [`${siteConfig.url}/og?title=USA+eSIM+Provider&sub=T-Mobile+%C2%B7+Verizon+%C2%B7+AT%26T+%C2%B7+MVNO&tag=25K%2B+eSIMs+Activated`],
+    images: [`${siteConfig.url}/og?title=USA+eSIM+Provider&sub=T-Mobile+%C2%B7+Verizon+%C2%B7+AT%26T+%C2%B7+MVNO&tag=Live+in+5+min+%C2%B7+50K%2B+customers`],
     site: "@simkuu",
   },
 };

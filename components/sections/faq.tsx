@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: "How do I activate my eSIM?",
-    a: "Open your phone's Settings → Cellular/Mobile Data → Add Plan → Scan QR Code. Point your camera at the QR code we emailed you. Your eSIM activates within 2 minutes. Our support team is available 24/7 if you need help.",
+    a: "Open your phone's Settings → Cellular/Mobile Data → Add Plan → Scan QR Code. Point your camera at the QR code we emailed you. Your eSIM is live within 5 minutes, or it's free. Our support team is available 24/7 if you need help.",
   },
   {
     q: "What payment methods do you accept?",

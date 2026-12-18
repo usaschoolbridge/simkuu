@@ -253,7 +253,7 @@ export function CarrierPage({
               Ready to switch to {name}?
             </h2>
             <p className="text-black/50 text-lg mb-8 max-w-lg mx-auto">
-              Activate in under 2 minutes. No store. No physical SIM. No contract.
+              Live in 5 minutes or it&apos;s free. No store. No physical SIM. No contract.
             </p>
             <Link href="/plans">
               <Button variant="gradient" size="xl">Start Now <ArrowRight className="w-5 h-5" /></Button>
