@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 // Re-render at most every 5 minutes so prices and stock in the HTML stay fresh.
 export const revalidate = 300;
 
-const TITLE = "T-Mobile eSIM USA — Real US Number, 5G, No Contract";
+const TITLE = "T-Mobile eSIM USA — Prepaid, Real Number, No Contract";
 const DESCRIPTION = "T-Mobile USA eSIM with a real US phone number, unlimited US calls and texts, and 5G data. Plans and prices listed. Live in 5 minutes or it's free.";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,7 +40,7 @@ export default async function TMobilePage() {
       name="T-Mobile"
       slug="tmobile"
       color="#E20074"
-      tagline="USA eSIM on T-Mobile 5G"
+      tagline="T-Mobile prepaid eSIM"
       description="A real US number on T-Mobile's nationwide 5G network, with unlimited US calls and texts. No store, no contract, no physical SIM."
       coverage="Nationwide"
       network="5G + 4G LTE"

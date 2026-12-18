@@ -61,7 +61,7 @@ export const CARRIER_CONTENT: Record<string, CarrierContent> = {
         "eSIM delivered by QR code, so there is no store visit and no physical SIM to wait for",
         "Our activation guarantee: live in 5 minutes or your eSIM is free",
       ] },
-      { type: "h2", text: "How to set it up" },
+      { type: "h2", text: "How to activate a T-Mobile eSIM" },
       { type: "ol", items: [
         "Check that your phone supports eSIM and is carrier-unlocked.",
         "Choose a T-Mobile plan below and complete checkout.",
@@ -71,6 +71,7 @@ export const CARRIER_CONTENT: Record<string, CarrierContent> = {
     ],
     faqs: [
       { question: "Is the T-Mobile eSIM good for rural areas?", answer: "T-Mobile's low-band 5G reaches many rural areas, but coverage varies by location. If you will spend a lot of time far from towns, compare the official T-Mobile, Verizon and AT&T coverage maps for those places, or contact us for a recommendation." },
+      { question: "Does T-Mobile support eSIM on iPhone?", answer: "Yes. T-Mobile supports eSIM on iPhone XS, XR and newer, and on iPhone 14 and later models sold in the USA, which are eSIM-only. Your iPhone must be carrier-unlocked to use a Simkuu T-Mobile eSIM." },
       ...COMMON_FAQS("T-Mobile"),
     ],
   },
@@ -96,7 +97,7 @@ export const CARRIER_CONTENT: Record<string, CarrierContent> = {
         "Instant eSIM delivery by QR code with no store visit",
         "Our activation guarantee: live in 5 minutes or your eSIM is free",
       ] },
-      { type: "h2", text: "How to set it up" },
+      { type: "h2", text: "Verizon eSIM activation" },
       { type: "ol", items: [
         "Confirm your phone supports eSIM and is carrier-unlocked.",
         "Pick a Verizon plan below and check out.",
@@ -106,6 +107,7 @@ export const CARRIER_CONTENT: Record<string, CarrierContent> = {
     ],
     faqs: [
       { question: "Is Verizon better than T-Mobile for an eSIM?", answer: "It depends on where you will be. Verizon is often a strong choice for rural and highway coverage, while T-Mobile often offers more 5G capacity in cities. Compare the official coverage maps for your addresses, or message us and we'll suggest one." },
+      { question: "Is a Verizon eSIM good for rural areas?", answer: "Verizon is known for broad 4G LTE coverage, including many rural areas and highways. Coverage still varies by location, so check Verizon's official map for the places you'll be." },
       ...COMMON_FAQS("Verizon"),
     ],
   },
@@ -131,7 +133,7 @@ export const CARRIER_CONTENT: Record<string, CarrierContent> = {
         "Instant eSIM delivery by QR code",
         "Our activation guarantee: live in 5 minutes or your eSIM is free",
       ] },
-      { type: "h2", text: "How to set it up" },
+      { type: "h2", text: "AT&T eSIM activation" },
       { type: "ol", items: [
         "Check your phone supports eSIM and is carrier-unlocked.",
         "Choose an AT&T plan below and check out.",
@@ -141,6 +143,7 @@ export const CARRIER_CONTENT: Record<string, CarrierContent> = {
     ],
     faqs: [
       { question: "Does the AT&T eSIM include FirstNet priority?", answer: "No. FirstNet priority is only for verified public-safety users. Your Simkuu AT&T eSIM uses AT&T's regular consumer network." },
+      { question: "Does AT&T have an unlimited prepaid eSIM?", answer: "Yes. Simkuu offers an AT&T Unlimited prepaid eSIM alongside smaller data plans. See the plan table on this page for current prices and stock." },
       ...COMMON_FAQS("AT&T"),
     ],
   },
@@ -166,7 +169,7 @@ export const CARRIER_CONTENT: Record<string, CarrierContent> = {
         "Instant eSIM delivery by QR code",
         "Our activation guarantee: live in 5 minutes or your eSIM is free",
       ] },
-      { type: "h2", text: "How to set it up" },
+      { type: "h2", text: "Mint Mobile eSIM setup" },
       { type: "ol", items: [
         "Check your phone supports eSIM and is carrier-unlocked.",
         "Choose an MVNO plan below and check out.",
@@ -176,6 +179,7 @@ export const CARRIER_CONTENT: Record<string, CarrierContent> = {
     ],
     faqs: [
       { question: "Is an MVNO eSIM slower than T-Mobile?", answer: "It uses the same T-Mobile towers, so coverage is similar. During heavy congestion MVNO traffic can be deprioritized, which may mean slower speeds at busy times. Outside busy periods most users notice no difference." },
+      { question: "Is Mint Mobile the same as T-Mobile?", answer: "Mint Mobile is a separate brand owned by T-Mobile that runs on T-Mobile's network. Coverage is similar, but Mint lines can be deprioritized on very busy towers." },
       ...COMMON_FAQS("MVNO"),
     ],
   },

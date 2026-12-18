@@ -21,10 +21,12 @@ const CATEGORIES = [
     title: "Activation",
     color: "purple",
     articles: [
-      { title: "How to activate your eSIM on iPhone", slug: "activate-esim-iphone", readTime: "3 min" },
+      { title: "How to Activate an eSIM on iPhone (Step by Step)", slug: "activate-esim-iphone", readTime: "3 min" },
       { title: "How to activate your eSIM on Android", slug: "activate-esim-android", readTime: "3 min" },
       { title: "Setting up Dual SIM on your device", slug: "dual-sim-setup", readTime: "4 min" },
       { title: "Configuring APN settings manually", slug: "apn-settings", readTime: "5 min" },
+      { title: "How to turn on Wi-Fi calling", slug: "wifi-calling", readTime: "3 min" },
+      { title: "Using RCS chat with your US eSIM", slug: "rcs-messaging", readTime: "3 min" },
     ],
   },
   {

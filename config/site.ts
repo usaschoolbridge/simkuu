@@ -123,6 +123,10 @@ export const siteConfig = {
       { label: "eSIM for Students", href: "/esim-for-international-students" },
       { label: "Before You Fly", href: "/usa-esim-before-you-fly" },
       { label: "Simkuu vs Airalo & Holafly", href: "/simkuu-vs-airalo-holafly" },
+      { label: "Best eSIM for USA", href: "/best-esim-for-usa" },
+      { label: "Cheapest USA eSIM", href: "/cheapest-esim-usa" },
+      { label: "US Number for WhatsApp", href: "/us-number-for-whatsapp" },
+      { label: "eSIM for H-1B", href: "/esim-for-h1b" },
     ],
     legal: [
       { label: "Privacy Policy", href: "/privacy" },

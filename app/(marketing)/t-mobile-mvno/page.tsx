@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 // Re-render at most every 5 minutes so prices and stock in the HTML stay fresh.
 export const revalidate = 300;
 
-const TITLE = "MVNO eSIM USA on T-Mobile Network — Low Cost, No Contract";
+const TITLE = "Mint Mobile eSIM USA — Low-Cost MVNO on T-Mobile";
 const DESCRIPTION = "Low-cost USA eSIM on the T-Mobile network through an MVNO such as Mint Mobile. Real US number, unlimited US calls and texts. Live in 5 minutes or it's free.";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,7 +40,7 @@ export default async function MVNOPage() {
       name="T-Mobile MVNO"
       slug="mvno"
       color="#8B5CF6"
-      tagline="Low-cost eSIM on T-Mobile's network"
+      tagline="Mint Mobile and MVNO eSIM"
       description="MVNO plans, such as Mint Mobile, run on T-Mobile's towers for a lower monthly price. Real US number, unlimited US calls and texts, no contract."
       coverage="T-Mobile towers"
       network="5G via T-Mobile"
