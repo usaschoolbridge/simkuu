@@ -17,7 +17,8 @@ export const siteConfig = {
    */
   support: {
     email: "support@simkuu.com",
-    whatsapp: "",
+    whatsapp: "18052360454",
+    whatsappDisplay: "+1 (805) 236-0454",
     hours: "24/7",
   },
   carriers: [

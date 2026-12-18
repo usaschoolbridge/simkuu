@@ -49,7 +49,7 @@ export default function CancellationPage() {
                 "Log in to your Simkuu account, navigate to Account → Subscriptions, and click \"Cancel Plan.\"",
                 "Email us at support@simkuu.com with your order ID and the subject line \"Cancellation Request.\"",
                 "Contact our support team via live chat at simkuu.com and request a cancellation.",
-                "Message our human support team on WhatsApp, available 24/7.",
+                "Message our human support team on WhatsApp at +1 (805) 236-0454, available 24/7.",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3 text-black/60">
                   <span className="mt-1 w-5 h-5 rounded-full bg-blue-100 text-blue-600 text-xs font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
@@ -134,7 +134,7 @@ export default function CancellationPage() {
             </p>
             <div className="bg-[#FAFAFA] rounded-2xl border border-black/[0.06] p-6 space-y-3 text-sm text-black/60">
               <div><strong className="text-black">Email:</strong> support@simkuu.com</div>
-              <div><strong className="text-black">WhatsApp:</strong> human support team</div>
+              <div><strong className="text-black">WhatsApp:</strong> <a href="https://wa.me/18052360454" className="text-blue-600 underline">+1 (805) 236-0454</a></div>
               <div><strong className="text-black">Hours:</strong> 24/7, every day</div>
               <div><strong className="text-black">Address:</strong> Simkuu Inc., 2093 Philadelphia Pike, Suite 1234, Claymont, DE 19703, United States</div>
             </div>

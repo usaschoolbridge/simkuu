@@ -74,7 +74,7 @@ export default function SupportPage() {
           {[
             { icon: Mail, title: "Email Support", body: "support@simkuu.com", sub: "Response within 24 hours", href: "mailto:support@simkuu.com", cta: "Send Email" },
             siteConfig.support.whatsapp
-              ? { icon: MessageSquare, title: "WhatsApp", body: "Human support, 24/7", sub: "Fastest way to reach us", href: `https://wa.me/${siteConfig.support.whatsapp}`, cta: "Chat on WhatsApp" }
+              ? { icon: MessageSquare, title: "WhatsApp", body: siteConfig.support.whatsappDisplay, sub: "Human support, 24/7", href: `https://wa.me/${siteConfig.support.whatsapp}`, cta: "Chat on WhatsApp" }
               : { icon: MessageSquare, title: "WhatsApp", body: "Human support, 24/7", sub: "Email us and we'll continue on WhatsApp", href: "/contact", cta: "Contact Us" },
             { icon: MessageSquare, title: "Knowledge Base", body: "Browse articles", sub: "Guides, tutorials, and tips", href: "/kb", cta: "Browse KB" },
           ].map(({ icon: Icon, title, body, sub, href, cta }) => (
