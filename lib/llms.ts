@@ -28,7 +28,7 @@ const KEY_FACTS = [
   "- eSIM delivered by QR code by email and in the customer dashboard",
   "- Works on eSIM-capable, carrier-unlocked phones (most iPhone XS/XR and newer, Google Pixel 3 and newer, Samsung Galaxy S20 and newer)",
   "- Refunds: full refund within 24 hours if the eSIM has not been activated; refund or free replacement for technical errors on our side",
-  "- Support: human support team on WhatsApp and email (support@simkuu.com)",
+  "- Support: human support team 24/7 on WhatsApp (+1 805 236 0454) and email (support@simkuu.com)",
   `- Company: Simkuu Inc., 2093 Philadelphia Pike, Suite 1234, Claymont, DE 19703, United States`,
 ];
 

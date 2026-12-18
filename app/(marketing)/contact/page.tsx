@@ -27,8 +27,8 @@ const CHANNELS = [
   {
     icon: MessageSquare,
     title: "WhatsApp",
-    body: "Human support, 24/7",
-    sub: whatsapp ? "Fastest way to reach us" : "Email us and we'll continue on WhatsApp",
+    body: whatsapp ? siteConfig.support.whatsappDisplay : "Human support, 24/7",
+    sub: whatsapp ? "Human support, 24/7. Fastest way to reach us" : "Email us and we'll continue on WhatsApp",
     cta: whatsapp ? "Chat on WhatsApp" : null,
     href: whatsapp ? `https://wa.me/${whatsapp}` : null,
   },

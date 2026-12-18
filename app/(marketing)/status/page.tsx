@@ -197,8 +197,8 @@ export default function StatusPage() {
               <a href="mailto:support@simkuu.com" className="px-6 py-2.5 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-semibold shadow-md shadow-blue-500/20 hover:opacity-90 transition-opacity">
                 Email Support
               </a>
-              <a href="/contact" className="px-6 py-2.5 rounded-full border border-black/10 text-black text-sm font-semibold hover:bg-white transition-colors">
-                WhatsApp support, 24/7
+              <a href="https://wa.me/18052360454" className="px-6 py-2.5 rounded-full border border-black/10 text-black text-sm font-semibold hover:bg-white transition-colors">
+                WhatsApp +1 (805) 236-0454
               </a>
             </div>
           </section>

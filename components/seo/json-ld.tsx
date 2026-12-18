@@ -46,6 +46,7 @@ export function organizationSchema() {
       "@type": "ContactPoint",
       contactType: "customer support",
       email: "support@simkuu.com",
+      telephone: "+1-805-236-0454",
       availableLanguage: ["English"],
       hoursAvailable: "Mo-Su 00:00-23:59",
     },

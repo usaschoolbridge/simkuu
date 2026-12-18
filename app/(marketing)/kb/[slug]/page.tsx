@@ -108,7 +108,9 @@ export default async function KbArticlePage({ params }: Props) {
           <div className="mt-14 rounded-2xl bg-[#FAFAFA] border border-black/[0.06] p-6">
             <h2 className="font-display text-lg font-bold text-black mb-2">Still stuck?</h2>
             <p className="text-black/60 text-sm mb-4">
-              Message our human support team on WhatsApp or email support@simkuu.com. Every eSIM is covered by our
+              Message our human support team 24/7 on{" "}
+              <a href={`https://wa.me/${siteConfig.support.whatsapp}`} className="text-blue-600 underline">WhatsApp ({siteConfig.support.whatsappDisplay})</a>{" "}
+              or email support@simkuu.com. Every eSIM is covered by our
               guarantee: live in 5 minutes or it&apos;s free.
             </p>
             <div className="flex flex-wrap gap-3">
